@@ -1,5 +1,7 @@
 # Első kiadás előtti ellenőrzőlista
 
+A `v*` címke feltöltése a címkézett forráson indítja a Core DSP tests és a Desktop preview folyamatot. A címkének meg kell egyeznie az alkalmazás verziójával, elé írt `v` betűvel. A végleges kiadás commitjában a prerelease utótag legyen üres, a címke pedig `v1.0.0`. A sikeres címkézett futás telepítőpárját használd a közzétételhez.
+
 Következő cél **1.0.0 stabil**. A következő kiadáshoz az
 [1.0.0 elfogadási lista](RELEASE_1_0_AUDIT_HU.md) tartozik.
 Az alábbi alpha-lista a korábbi kiadási folyamatot írja le.
