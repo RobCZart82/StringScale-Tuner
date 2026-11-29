@@ -382,6 +382,7 @@ QDialog* MainWindow::openSettings(bool audio) {
         calibrationSpin->setSingleStep(0.1);
         calibrationSpin->setSuffix(" Hz");
         calibrationSpin->setValue(calibration_);
+        const double displayedCalibration=calibrationSpin->value();
         auto* calibrationLabel=new QLabel;
         calibrationLabel->setBuddy(calibrationSpin);
         form->addRow(calibrationLabel,calibrationSpin);
@@ -394,9 +395,11 @@ QDialog* MainWindow::openSettings(bool audio) {
         };
         connect(&UiLanguage::instance(),&UiLanguage::changed,dialog,translate);translate();
         connect(buttons,&QDialogButtonBox::rejected,dialog,&QDialog::close);
-        connect(buttons,&QDialogButtonBox::accepted,dialog,[this,dialog,minSpin,maxSpin,calibrationSpin] {
+        connect(buttons,&QDialogButtonBox::accepted,dialog,[this,dialog,minSpin,maxSpin,calibrationSpin,displayedCalibration] {
             minimumLevelDb_=minSpin->value();warningPeakDb_=maxSpin->value();capture_.setMinimumLevelDb(minimumLevelDb_);capture_.setWarningPeakDb(warningPeakDb_);levelMeter_->setLimits(minimumLevelDb_,warningPeakDb_);
-            calibration_=calibrationSpin->value();
+            // Preserve higher precision legacy values when saving other audio settings.
+            if(calibrationSpin->value()!=displayedCalibration)
+                calibration_=calibrationSpin->value();
             pitchScale_->setPreset(selected_,calibration_);
             handlePitch(detectedHz_,1);
             if(!preview_){QSettings s;s.setValue("input/minRmsDb",minimumLevelDb_);s.setValue("input/warningPeakDb",warningPeakDb_);s.setValue("tuning/a4Hz",calibration_);}
