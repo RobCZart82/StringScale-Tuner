@@ -1,5 +1,7 @@
 # Release checklist
 
+Pushing a `v*` tag runs Core DSP tests and Desktop preview against the tagged source. The tag must match the application version with a leading `v`. For the final release, commit an empty prerelease suffix and use `v1.0.0`. Use the installer pair from that successful tagged run for publication.
+
 Next target **1.0.0 stable**. Use the [stable acceptance plan](RELEASE_1_0_AUDIT.md)
 for the upcoming release. The alpha checklist below records the earlier release process.
 
