@@ -83,9 +83,19 @@ int main() {
 
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double infinity = std::numeric_limits<double>::infinity();
-    for (double hz : {880.0, 1000.0, 1320.0}) {
+    for (double hz : {828.0, 840.0, 880.0, 889.0, 1000.0, 1320.0}) {
         expect(!detector.estimate(signal(hz, 12000), 12000, 25.0, 700.0).valid,
                "Out-of-band tone must not be reported at a lower octave");
+    }
+
+    for (double hz : {880.0, 1000.0}) {
+        std::mt19937 rng(42);
+        std::uniform_real_distribution<float> noise(-0.12f, 0.12f);
+        std::vector<float> samples(4096);
+        for (std::size_t i = 0; i < samples.size(); ++i)
+            samples[i] = 0.5f * std::sin(2 * pi * hz * i / 12000.0) + noise(rng);
+        expect(!detector.estimate(samples, 12000, 25.0, 700.0).valid,
+               "Noise must not make an out-of-band tone appear at a lower octave");
     }
 
     for (double hz : {440.0, 500.0, 660.0}) {
