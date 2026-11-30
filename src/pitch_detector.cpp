@@ -158,7 +158,7 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
     const int lastShortLag = std::min(bestLag - 1, static_cast<int>(std::ceil(shortestAllowedPeriod)));
     for (int lag = 2; lag <= lastShortLag; ++lag) {
         if (cmnd[lag] > cmnd[lag - 1] || cmnd[lag] > cmnd[lag + 1] ||
-            minimumMismatch(lag) > shortPeriodMismatchCeiling) continue;
+            minimumMismatch(lag) > std::max(shortPeriodMismatchCeiling, minimumMismatch(bestLag) + 0.001)) continue;
         const double shorterPeriod = refinedLag(lag);
         const double multiple = std::round(period / shorterPeriod);
         if (shorterPeriod < shortestAllowedPeriod && multiple >= 2 &&
