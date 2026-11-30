@@ -82,6 +82,15 @@ int main() {
                "Out-of-band tone must not be reported at a lower octave");
     }
 
+    for (double hz : {440.0, 500.0, 660.0}) {
+        auto samples = signal(2 * hz, 12000);
+        for (std::size_t i = 0; i < samples.size(); ++i)
+            samples[i] += 0.02f * std::sin(2 * pi * hz * i / 12000.0);
+        const auto estimate = detector.estimate(samples, 12000, 25.0, 700.0);
+        expect(estimate.valid && std::abs(strings::centsBetween(estimate.hz, hz)) < 5.0,
+               "A strong out-of-band harmonic must not hide a measurable fundamental");
+    }
+
     for (double invalid : {nan, infinity, -infinity, 0.0, -1.0}) {
         expect(!detector.estimate(knownTone, 12000, invalid, 700.0).valid,
                "Invalid minimum frequency must be rejected");

@@ -14,6 +14,11 @@ a Qt bemenet életciklusát, a macOS telepítő követelményeit és a kiadási 
 | P2 | A PKG fix 12.0-s minimuma eltérhetett az egyedileg fordított appétól. A telepítő most az app `LSMinimumSystemVersion` értékét használja. |
 | P3 | A színes zóna ±3 centes volt, a „Jól szól!” állapot ±2 centes. A két kijelzés most ugyanazt a ±2 centes határt használja. |
 
+A #47-es kódellenőrzés kimutatta, hogy az első javítás egy gyenge valódi
+alaphangot is eldobhatott, ha a domináns felhang 700 Hz fölé esett. A detektor
+most a rövidebb periódus mellett az alaphang energiáját is ellenőrzi. A DSP-
+és PCM-tesztek tiszta, illetve mérhető alaphangot tartalmazó jelet is vizsgálnak.
+
 Frissült az A4-kalibráció leírása, a publikált alpha és az aktuális RC megjelölése,
 a Névjegy forrásazonosítójának magyarázata és a stabil kiadás két nyelvű menete.
 Az élő bemenet és az alpha → 1.0.0 frissítés hardveres elfogadása továbbra is nyitott.

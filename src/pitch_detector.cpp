@@ -107,24 +107,24 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         return std::max(0.0, middle + 0.5 * (right - left) * offset
                                       + 0.5 * curvature * offset * offset);
     };
-    const auto hasFundamental = [&](double hz) {
+    const auto hasFundamental = [&](double hz, double upperHz) {
         double lowerReal = 0.0, lowerImaginary = 0.0;
         double upperReal = 0.0, upperImaginary = 0.0;
         constexpr double pi = 3.14159265358979323846;
         for (std::size_t i = 0; i < x.size(); ++i) {
             const double angle = 2.0 * pi * hz * i / sampleRate;
-            const double cosine = std::cos(angle), sine = std::sin(angle);
+            const double upperAngle = 2.0 * pi * upperHz * i / sampleRate;
             const double window = 0.5 - 0.5 * std::cos(2.0 * pi * i / (x.size() - 1));
             const double sample = window * x[i];
-            lowerReal += sample * cosine;
-            lowerImaginary += sample * sine;
-            upperReal += sample * (2.0 * cosine * cosine - 1.0);
-            upperImaginary += sample * (2.0 * sine * cosine);
+            lowerReal += sample * std::cos(angle);
+            lowerImaginary += sample * std::sin(angle);
+            upperReal += sample * std::cos(upperAngle);
+            upperImaginary += sample * std::sin(upperAngle);
         }
         const double lowerPower = lowerReal * lowerReal + lowerImaginary * lowerImaginary;
         const double upperPower = upperReal * upperReal + upperImaginary * upperImaginary;
         // Require a measurable component at the proposed fundamental, at least
-        // 3% of its second harmonic's amplitude. Hann tapering limits leakage
+        // 3% of the competing harmonic's amplitude. Hann tapering limits leakage
         // from the strong upper tone into a nonexistent lower component.
         return lowerPower > upperPower * 0.03 * 0.03;
     };
@@ -142,11 +142,13 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
             candidateMismatch > currentMismatch * 0.5) break;
         // Rich harmonic spectra can defeat parabolic mismatch interpolation.
         // A better doubled-period score alone is insufficient evidence.
-        if (!hasFundamental(static_cast<double>(sampleRate) / refinedLag(candidateLag))) break;
+        const double candidateHz = sampleRate / refinedLag(candidateLag);
+        if (!hasFundamental(candidateHz, 2 * candidateHz)) break;
         bestLag = candidateLag;
     }
 
     const double period = refinedLag(bestLag);
+    const double hz = sampleRate / period;
     const double shortestAllowedPeriod = sampleRate / (maxHz * boundaryRatio);
     // If the first near-exact repeat lies above the frequency ceiling,
     // a longer multiple of that period is not a separate in-band tone.
@@ -157,11 +159,11 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         const double shorterPeriod = refinedLag(lag);
         const double multiple = std::round(period / shorterPeriod);
         if (shorterPeriod < shortestAllowedPeriod && multiple >= 2 &&
-            std::abs(period - multiple * shorterPeriod) < 0.5 * multiple)
+            std::abs(period - multiple * shorterPeriod) < 0.5 * multiple &&
+            !hasFundamental(hz, sampleRate / shorterPeriod))
             return result;
     }
 
-    const double hz = static_cast<double>(sampleRate) / period;
     // Interpolation can place an endpoint tone just outside the requested
     // interval (about 3 cents at 700 Hz / 12 kHz). Allow a 5-cent fringe
     // and snap only those endpoint estimates back into the stated interval.

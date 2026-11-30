@@ -196,6 +196,20 @@ public:
             require(pitch == 0, "out-of-band input was reported at a lower octave");
         }
 
+        capture.resetAnalysis();
+        auto weakA4 = tone(24000, 880.0, 0.5);
+        for (int i = 0; i < 24000; ++i) {
+            const auto offset = i * 2 * sizeof(float);
+            float sample;
+            std::memcpy(&sample, weakA4.constData() + offset, sizeof(sample));
+            sample += 0.02f * std::sin(2 * 3.141592653589793 * 440.0 * i / 48000.0);
+            std::memcpy(weakA4.data() + offset, &sample, sizeof(sample));
+        }
+        capture.processBytes(weakA4, 11100);
+        capture.updateMeasurementsAt(11100);
+        require(pitch > 0 && std::abs(strings::centsBetween(pitch, 440.0)) < 5.0,
+                "out-of-band harmonic hid a measurable A4 fundamental");
+
         // Verify anti-alias rejection and the passband through the PCM adapter.
         for (int rate : {12000, 22050, 44100, 48000, 96000}) {
             capture.format_.setSampleRate(rate);
