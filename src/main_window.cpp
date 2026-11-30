@@ -93,6 +93,10 @@ MainWindow::MainWindow(QWidget* parent, bool preview)
     if (!preview_) {
     connect(&capture_, &AudioCapture::pitchReady, this, &MainWindow::handlePitch);
     connect(&capture_, &AudioCapture::levelReady, this, &MainWindow::handleLevel);
+    connect(&capture_, &AudioCapture::inputStalled, this, [this](bool stalled) {
+        status_ = stalled ? Status::Stalled : Status::Listening;
+        refreshStatus();
+    });
     connect(&capture_, &AudioCapture::errorOccurred, this, [this](const QString& message) {
         handlePitch(0,0); channelCount_=0; emit inputChannelsChanged(); errorKey_=message; status_=Status::Error; refreshStatus();
     });
@@ -200,7 +204,8 @@ void MainWindow::refreshInputDevices() {
         inputChoice_->addItem(device.description(), device.id());
     inputChoice_->setCurrentIndex(restoredInputDeviceIndex(*inputChoice_, storedId, previousId, defaultId));
     inputChoice_->blockSignals(false);
-    selectInput(false);
+    if (!capture_.isOpen() || inputChoice_->currentData().toByteArray() != previousId)
+        selectInput(false);
 }
 
 void MainWindow::selectInput(bool persistDevice) {
@@ -267,7 +272,7 @@ void MainWindow::handlePitch(double hz,double confidence) {
     if(!std::isfinite(hz)||hz<=0||!selected_){gauge_->setCents(0,false);gauge_->setReadout("—","",uiText("Pengess meg egy húrt", "Pluck a string"));return;}
     auto* target=strings::closestString(*selected_,hz,calibration_);if(!target)return;
     const double cents=strings::centsBetween(hz,target->hz*calibration_/440);
-    QString state=std::abs(cents)<=2?uiText("Jól szól!", "In tune!"):cents<0?uiText("Túl mély – hangolj feljebb", "Too low – tune higher"):uiText("Túl magas – hangolj lejjebb", "Too high – tune lower");
+    QString state=std::abs(cents)<=strings::kInTuneCents?uiText("Jól szól!", "In tune!"):cents<0?uiText("Túl mély – hangolj feljebb", "Too low – tune higher"):uiText("Túl magas – hangolj lejjebb", "Too high – tune lower");
     if(std::abs(cents)>50)state=(cents<0?QString(uiText("Túl mély", "Too low")):QString(uiText("Túl magas", "Too high")))+uiText("\nEltérés: több mint 50 cent", "\nMore than 50 cents away");
     gauge_->setCents(cents,true);
     gauge_->setReadout(QString::fromStdString(strings::measuredNote(hz,calibration_)),
@@ -279,6 +284,7 @@ void MainWindow::renderPreview(bool dark,double hz){applyTheme(dark);handlePitch
 void MainWindow::refreshStatus() {
     switch(status_) {
     case Status::Listening: statusLabel_->setText(uiText("Figyelek…","Listening…")); break;
+    case Status::Stalled: statusLabel_->setText(uiText("Nem érkezik hangadat a bemenetről","No audio data arriving from the input")); break;
     case Status::Preview: statusLabel_->setText(uiText("Tesztelőnézet – nincs élő hangbemenet","Preview – no live audio input")); break;
     case Status::NoInput: statusLabel_->setText(uiText("Nincs hangbemenet csatlakoztatva","No audio input connected")); break;
     case Status::Denied: statusLabel_->setText(uiText("Mikrofonhozzáférés letiltva – engedélyezd a rendszerbeállításokban","Microphone access denied – enable it in system settings")); break;

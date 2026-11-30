@@ -1,4 +1,6 @@
-# StringScale Tuner — v0.2.0-alpha.1 (test preview)
+# StringScale Tuner
+
+**Published download:** `v0.2.0-alpha.1` · **Default source build on `main`:** `1.0.0-rc.1`.
 
 English | [Magyar](README_HU.md)
 

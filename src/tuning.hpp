@@ -5,6 +5,8 @@
 
 namespace strings {
 
+inline constexpr int kInTuneCents = 2;
+
 struct StringTarget {
     int number;        // Standard manufacturer numbering: 1 = highest string.
     std::string note;

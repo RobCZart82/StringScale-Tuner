@@ -5,6 +5,26 @@ Pushing a `v*` tag runs Core DSP tests and Desktop preview against the tagged so
 Next target **1.0.0 stable**. Use the [stable acceptance plan](RELEASE_1_0_AUDIT.md)
 for the upcoming release. The alpha checklist below records the earlier release process.
 
+## Publish the stable 1.0.0 release
+
+1. Complete hardware acceptance and commit an empty `STRINGS_PRERELEASE` default.
+   Push `v1.0.0` at that commit and wait for both tagged workflows to pass.
+2. Download the Windows and macOS installer artifacts from the same tagged Desktop
+   preview run. Extract their installers, SHA256 files, and JSON manifests together.
+3. Verify the six files against the tag commit and Desktop preview run number.
+
+   ```sh
+   python3 scripts/verify_release_assets.py /path/to/installers \
+     --version 1.0.0 --revision FULL_COMMIT_SHA --build-number RUN_NUMBER
+   ```
+
+4. Check the runtime audit for that build. Prepare the matching dependency
+   source bundle and its SHA256 according to [Third-party notices](THIRD_PARTY_NOTICES.md).
+5. Create a draft GitHub Release for `v1.0.0` with English and Hungarian notes.
+   Attach both installers with their checksums and manifests, plus the source bundle
+   and its checksum. Review the draft, then publish it as a stable release.
+
+
 ## Record hardware acceptance for the stable candidate
 
 Robert confirmed that the installer and application worked on Windows x64 and macOS Apple Silicon for 1.0.0-rc.1 build 113. See the [hardware test record](HARDWARE_TEST_RESULTS_HU.md#2026-11-23--100-rc1-113-as-build) for the result and its scope.

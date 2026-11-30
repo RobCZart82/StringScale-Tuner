@@ -6,6 +6,27 @@ Következő cél **1.0.0 stabil**. A következő kiadáshoz az
 [1.0.0 elfogadási lista](RELEASE_1_0_AUDIT_HU.md) tartozik.
 Az alábbi alpha-lista a korábbi kiadási folyamatot írja le.
 
+## A stabil 1.0.0 közzététele
+
+1. Zárd le a hardveres elfogadást, és commitold az üres `STRINGS_PRERELEASE`
+   alapértéket. Címkézd a commitot `v1.0.0` néven, töltsd fel a címkét, és várd
+   meg mindkét címkézett workflow zöld eredményét.
+2. Azonos címkézett Desktop preview futásból töltsd le a Windows és macOS
+   telepítőket, a két SHA256 fájlt és a két JSON-manifestet.
+3. Ellenőrizd a hat fájlt a címke commitjával és a futás számával.
+
+   ```sh
+   python3 scripts/verify_release_assets.py /path/to/installers \
+     --version 1.0.0 --revision FULL_COMMIT_SHA --build-number RUN_NUMBER
+   ```
+
+4. Ellenőrizd a csomagolt függőségeket, és állítsd össze a hozzájuk tartozó
+   forráscsomagot és SHA256-fájlt a [licencmellékletek](THIRD_PARTY_NOTICES.md) szerint.
+5. Készíts GitHub Release piszkozatot a `v1.0.0` címkéhez magyar és angol
+   jegyzetekkel. Csatold mindkét telepítőt, ellenőrzőösszeget és manifestet,
+   valamint a forráscsomagot és SHA256-fájlját. Ellenőrzés után stabil kiadásként publikáld.
+
+
 ## A stabil kiadásjelölt hardveres próbáinak rögzítése
 
 Robert visszajelzése szerint az 1.0.0-rc.1 113-as build telepítője és alkalmazása működött Windows x64-en és macOS Apple Siliconon. A próba hatóköre a [hardveres naplóban](HARDWARE_TEST_RESULTS_HU.md#2026-11-23--100-rc1-113-as-build) olvasható.

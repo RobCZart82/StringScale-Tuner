@@ -17,8 +17,10 @@ from installer_payload import create_user_stage
 
 
 def build_mac(stage, destination, numeric_version):
-    subprocess.run(['codesign', '--verify', '--deep', '--strict',
-                    str(stage / 'StringScaleTuner.app')], check=True)
+    app = stage / 'StringScaleTuner.app'
+    subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app)], check=True)
+    with (app / 'Contents' / 'Info.plist').open('rb') as plist:
+        minimum_os = plistlib.load(plist)['LSMinimumSystemVersion']
     with tempfile.TemporaryDirectory(prefix='stringscale-pkg-') as temp:
         work = Path(temp)
         payload = work / 'payload'
@@ -44,7 +46,7 @@ def build_mac(stage, destination, numeric_version):
                         '--identifier', 'org.robczart.stringscaletuner.pkg', '--version', numeric_version,
                         '--ownership', 'recommended', '--component-plist', str(components), str(component)], check=True)
         requirements = work / 'requirements.plist'
-        requirements.write_bytes(plistlib.dumps(dict(arch=['arm64'], os=['12.0'])))
+        requirements.write_bytes(plistlib.dumps(dict(arch=['arm64'], os=[minimum_os])))
         distribution = work / 'Distribution.xml'
         subprocess.run(['productbuild', '--synthesize', '--product', str(requirements),
                         '--package', str(component), str(distribution)], check=True)

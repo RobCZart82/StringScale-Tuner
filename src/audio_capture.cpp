@@ -16,7 +16,7 @@ AudioCapture::AudioCapture(QObject* parent)
     measureTimer_.start();
 }
 
-AudioCapture::~AudioCapture() { stop(); }
+AudioCapture::~AudioCapture() { stopSource(); }
 
 bool AudioCapture::start(const QAudioDevice& device, int channel) {
     stop();
@@ -50,19 +50,22 @@ bool AudioCapture::start(const QAudioDevice& device, int channel) {
     // determines detection latency and can be optimized independently.
     source_->setBufferSize(format_.bytesForFrames(format_.sampleRate() / 12));
     input_ = source_->start();
-    if (!input_) {
+    using AudioState = decltype(source_->state());
+    if (!input_ || source_->state() == AudioState::StoppedState) {
         emit errorOccurred("Could not open audio input. Check microphone permission and device availability.");
-        source_.reset();
+        stopSource();
         return false;
     }
     connect(input_, &QIODevice::readyRead, this, &AudioCapture::consumeAudio);
     // Derive enum types from the API to support both Qt 6.5's QAudio and
     // Qt 6.7+'s QtAudio namespace.
-    using AudioState = decltype(source_->state());
+    openedAtMs_ = clock_.elapsed();
     connect(source_.get(), &QAudioSource::stateChanged, this,
             [this](AudioState state) {
         if (state == AudioState::StoppedState && source_) {
             input_ = nullptr;
+            openedAtMs_ = -1;
+            stalled_ = false;
             partialFrame_.clear();
             resetAnalysis();
             emit errorOccurred("Audio input stopped unexpectedly. Choose another device or check permissions.");
@@ -72,7 +75,7 @@ bool AudioCapture::start(const QAudioDevice& device, int channel) {
     return true;
 }
 
-void AudioCapture::stop() {
+void AudioCapture::stopSource() {
     if (source_) {
         // Intentional shutdown must not be reported as a transport failure.
         disconnect(source_.get(), nullptr, this, nullptr);
@@ -80,6 +83,12 @@ void AudioCapture::stop() {
         source_.reset();
     }
     input_ = nullptr;
+    openedAtMs_ = -1;
+    stalled_ = false;
+}
+
+void AudioCapture::stop() {
+    stopSource();
     format_ = QAudioFormat{};
     partialFrame_.clear();
     channelSamples_.clear();
@@ -141,6 +150,10 @@ void AudioCapture::processBytes(const QByteArray& bytes, qint64 nowMs) {
     const qsizetype available = (partialFrame_.size() / bytesPerFrame) * bytesPerFrame;
     if (available <= 0) return;
     lastAudioMs_ = nowMs;
+    if (stalled_) {
+        stalled_ = false;
+        emit inputStalled(false);
+    }
 
     const char* data = partialFrame_.constData();
     for (qsizetype offset = 0; offset < available; offset += bytesPerFrame) {
@@ -178,8 +191,13 @@ void AudioCapture::updateMeasurements() {
 }
 
 void AudioCapture::updateMeasurementsAt(qint64 nowMs) {
-    if (lastAudioMs_ >= 0 && nowMs - lastAudioMs_ >= kInputTimeoutMs) {
-        resetAnalysis();
+    const auto lastActivity = lastAudioMs_ >= 0 ? lastAudioMs_ : openedAtMs_;
+    if (lastActivity >= 0 && nowMs - lastActivity >= kInputTimeoutMs) {
+        if (!stalled_) {
+            resetAnalysis();
+            stalled_ = true;
+            emit inputStalled(true);
+        }
         return;
     }
     if (blockSamples_ == 0) {
@@ -243,8 +261,10 @@ bool AudioCapture::setInputChannel(int channel) {
     if (!source_ || channel < 0 || channel >= format_.channelCount()) return false;
     if (channel != inputChannel_) {
         inputChannel_ = channel;
-        // Keep partialFrame_: dropping its bytes would lose interleaved frame alignment.
+        // Keep the transport timestamp and partial PCM frame across a channel change.
+        const auto lastActivity = lastAudioMs_;
         resetAnalysis();
+        lastAudioMs_ = lastActivity;
     }
     return true;
 }

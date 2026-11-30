@@ -1,5 +1,8 @@
 # Az 1.0.0 stabil kiadás előtti audit
 
+A 2026-11-30-i ismételt audit megállapításai és javításai a [fejlesztési naplóban](DEVELOPMENT_LOG_HU.md#2026-11-30--ismételt-audit-és-javítások-az-100-előtt) szerepelnek.
+
+
 ## Aktuális állapot a #33 PR után
 
 A1–A6 javítása a `main` ágon van, regressziós tesztjeik sikeresek. A #34 PR
@@ -73,7 +76,7 @@ stabil verzióadatok és végleges csomag-/függőség-ellenőrzés még nyitott
    az elemzés a GUI szálán fut. Mért szükség esetén külön feldolgozószál kell.
 5. Alpha → 1.0 frissítés, újratelepítés, beállításmegőrzés és eltávolítás
    tiszta rendszereken, a támogatási mátrix rögzítésével.
-6. Sérült beállítások helyreállítása és döntés a rejtett, mentett A4-kalibrációról.
+6. Ellenőrizd a sérült beállítások helyreállítását és a Hang menüben elérhető A4-referenciát (430–450 Hz, alapérték 440 Hz).
 7. Egységes verzió-/kiadási csatorna, stable buildadatok, pontos tag és csomagazonosság.
 8. Függőség-karbantartás áttekintése, végleges bináris-/forrás-/licencazonosság.
 9. Angol és magyar kézikönyv, README, kiadási jegyzet és állapot frissítése.

@@ -1,5 +1,8 @@
 # Stable 1.0.0 readiness review
 
+See the [development log](DEVELOPMENT_LOG_HU.md#2026-11-30--ismételt-audit-és-javítások-az-100-előtt) for the November 30 follow-up findings and fixes.
+
+
 ## Current status after PRs 31 and 33
 
 A1–A6 are implemented on `main` and covered by passing regressions. PR 34 adds
@@ -123,8 +126,8 @@ CI configuration, even though a release was published manually.
 - [ ] Verify alpha-to-1.0 upgrade, reinstall, settings retention, removal and
       unsigned approval steps on clean Windows/macOS machines. State the
       tested OS matrix separately from the installer minimums.
-- [ ] Provide a recovery path for invalid saved settings. Decide whether the
-      hidden persisted A4 calibration should be exposed or reset/migrated.
+- [ ] Verify recovery from invalid settings and the Audio dialog's visible A4
+      reference control (430–450 Hz, default 440 Hz).
 - [ ] Derive stable version/channel metadata from one configuration. Verify About,
       installer, bundle metadata, manifests, release tag and manuals agree.
       Use prerelease=false for the final stable GitHub Release.
