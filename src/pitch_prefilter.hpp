@@ -3,8 +3,8 @@
 #include <array>
 #include <cmath>
 
-// Eighth-order Butterworth low-pass before decimation to 12 kHz.
-// The 1.5 kHz cutoff keeps the 25–700 Hz analysis band effectively flat and
+// Twelfth-order Butterworth low-pass before decimation to 12 kHz.
+// The 1.1 kHz cutoff keeps the 25–700 Hz analysis band effectively flat and
 // strongly suppresses frequencies that could fold into it during decimation.
 class PitchPrefilter {
 public:
@@ -34,11 +34,11 @@ private:
 
     void configure(int sampleRate) {
         constexpr double pi = 3.14159265358979323846;
-        const double omega = 2 * pi * 1500.0 / sampleRate;
+        const double omega = 2 * pi * 1100.0 / sampleRate;
         const double cosine = std::cos(omega);
         const double sine = std::sin(omega);
         for (std::size_t i = 0; i < sections_.size(); ++i) {
-            const double q = 1.0 / (2 * std::cos((2 * i + 1) * pi / 16));
+            const double q = 1.0 / (2 * std::cos((2 * i + 1) * pi / 24));
             const double alpha = sine / (2 * q);
             auto& section = sections_[i];
             section.b0 = (1 - cosine) / (2 * (1 + alpha));
@@ -50,6 +50,7 @@ private:
         reset();
     }
 
-    std::array<Section, 4> sections_{};
+    std::array<Section, 6> sections_{};
     int sampleRate_ = 0;
 };
+
