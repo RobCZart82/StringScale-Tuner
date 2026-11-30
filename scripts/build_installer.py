@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import subprocess
 import tempfile
@@ -18,9 +19,11 @@ from installer_payload import create_user_stage
 
 def build_mac(stage, destination, numeric_version):
     app = stage / 'StringScaleTuner.app'
-    subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app)], check=True)
     with (app / 'Contents' / 'Info.plist').open('rb') as plist:
-        minimum_os = plistlib.load(plist)['LSMinimumSystemVersion']
+        minimum_os = plistlib.load(plist).get('LSMinimumSystemVersion')
+    if not isinstance(minimum_os, str) or not re.fullmatch(r'[0-9]+(?:\.[0-9]+){0,2}', minimum_os):
+        raise ValueError('The macOS application must declare a valid LSMinimumSystemVersion')
+    subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app)], check=True)
     with tempfile.TemporaryDirectory(prefix='stringscale-pkg-') as temp:
         work = Path(temp)
         payload = work / 'payload'
