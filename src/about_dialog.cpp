@@ -49,8 +49,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     auto font=title->font();font.setPointSize(23);font.setBold(true);title->setFont(font);
     title->setAlignment(Qt::AlignCenter);layout->addWidget(title);
     auto* version=new QLabel;version->setAlignment(Qt::AlignCenter);layout->addWidget(version);
-    auto* build=new QLabel(QString(uiText("Forrás: %1", "Revision: %1")).arg(QString::fromLatin1(strings::build::revision).left(12)
-        +(QString::fromLatin1(strings::build::revision).endsWith("-dirty")?" · local":"")));
+    auto* build=new QLabel;
     build->setAlignment(Qt::AlignCenter);build->setTextInteractionFlags(Qt::TextSelectableByMouse);layout->addWidget(build);
     auto* description=new QLabel;description->setAlignment(Qt::AlignCenter);description->setWordWrap(true);layout->addWidget(description);
     layout->addWidget(new BrandImage(false,this),2);
@@ -61,9 +60,12 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     project->setObjectName("projectLink");project->setAlignment(Qt::AlignCenter);project->setOpenExternalLinks(true);layout->addWidget(project);refreshProjectLink();
     auto* buttons=new QDialogButtonBox(QDialogButtonBox::Close);layout->addWidget(buttons);
     connect(buttons,&QDialogButtonBox::rejected,this,&QDialog::close);
-    const auto translate=[this,version,description,author,buttons] {
+    const auto translate=[this,version,build,description,author,buttons] {
         setWindowTitle(uiText("Névjegy","About"));
         version->setText(uiText("Verzió: %1","Version: %1").arg(QCoreApplication::applicationVersion()));
+        const auto revision = QString::fromLatin1(strings::build::revision);
+        build->setText(uiText("Forrás: %1", "Revision: %1").arg(revision.left(12)
+            + (revision.endsWith("-dirty") ? uiText(" · helyi", " · local") : QString())));
         description->setText(uiText("Ingyenes gitár- és basszushangoló","Free guitar and bass tuner"));
         author->setText(uiText("Készítette","Created by"));
         buttons->button(QDialogButtonBox::Close)->setText(uiText("Bezárás","Close"));
