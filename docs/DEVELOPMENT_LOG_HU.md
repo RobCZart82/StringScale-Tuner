@@ -1,5 +1,19 @@
 # Fejlesztési és javítási napló
 
+## 2026-11-30 – a felső pitch-határ regresszióinak lezárása
+
+A #51 javítása a 704–2200 Hz közötti előszűrt söprésben 225-ről 36-ra
+csökkentette a hamis találatok számát. Az új változat ugyanazon a 749
+ponton egyik magas jelet sem jelentette sávon belüli hangként. Az
+összehasonlított felhang frekvenciája a pontosabban becsült hosszabb
+periódusból származik. Amikor a rövid periódus a sávon kívül esik, a
+becslő a sávon belüli oktávjelölt energiáját is ellenőrzi.
+
+A 352–696 Hz közötti, második felhanghoz képest 4%-os alaphanggal futó
+173 előszűrt próba mindegyike átment az 5 centes határon. Mindkét
+söprés a natív DSP-teszt része. Az élő hardveres elfogadás és a végső
+kiadási csomag licencellenőrzése külön nyitott.
+
 ## 2026-11-30 – Nyquist-határ és reprodukálható CI-hivatkozások
 
 A `1130bc9` auditja alapján a pitch API elutasítja a Nyquist-határt elérő
