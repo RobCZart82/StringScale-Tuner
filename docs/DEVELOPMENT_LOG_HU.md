@@ -1,5 +1,12 @@
 # Fejlesztési és javítási napló
 
+## 2026-11-30 – macOS telepítési minimum regressziós tesztje
+
+A teszt a tényleges PKG-építési útvonalon ellenőrzi, hogy a `productbuild`
+az alkalmazásból olvasott minimumot kapja. A próbák az alapértelmezett 12.0-t,
+egyedi célverziókat és a hiányzó vagy hibás verzióadat elutasítását fedik le.
+A natív csomagolóprogramokat helyettesítő teszt Windowson is futtatható.
+
 ## 2026-11-30 – ismételt audit és javítások az 1.0.0 előtt
 
 Az audit alapja a `2a200d92` commit. Felülvizsgáltuk a hangmagasság-becslést,
