@@ -1,4 +1,5 @@
 #include "pitch_detector.hpp"
+#include "pitch_prefilter.hpp"
 #include "tuning.hpp"
 
 #include <cmath>
@@ -105,6 +106,40 @@ int main() {
         const auto estimate = detector.estimate(samples, 12000, 25.0, 700.0);
         expect(estimate.valid && std::abs(strings::centsBetween(estimate.hz, hz)) < 5.0,
                "A strong out-of-band harmonic must not hide a measurable fundamental");
+    }
+
+    // Match the capture prefilter and 48-to-12 kHz cadence. Discard its
+    // startup transient before checking a full rolling window.
+    const auto filteredTone = [](double hz, double fundamental, double phase = 0.0) {
+        PitchPrefilter filter;
+        std::vector<float> samples;
+        samples.reserve(4096);
+        for (int i = 0; i < 18432; ++i) {
+            const double angle = 2 * pi * hz * i / 48000.0 + phase;
+            const double sample = 0.5 * (fundamental * std::sin(angle) +
+                                         std::sin((fundamental > 0 ? 2 : 1) * angle));
+            const double filtered = filter.process(sample, 48000);
+            if (i >= 2048 && i % 4 == 3)
+                samples.push_back(static_cast<float>(filtered));
+        }
+        return samples;
+    };
+    for (int hz = 704; hz <= 2200; hz += 2) {
+        if (detector.estimate(filteredTone(hz, 0), 12000).valid) {
+            std::cerr << "Out-of-band sweep frequency: " << hz << " Hz\n";
+            expect(false, "Filtered high tone produced a false pitch");
+        }
+    }
+    for (double hz : {3500.0, 3503.0, 3510.0, 3520.0}) {
+        expect(!detector.estimate(filteredTone(hz, 0, 0.7), 12000).valid,
+               "Spectral leakage must not create an in-band octave");
+    }
+    for (int hz = 352; hz <= 696; hz += 2) {
+        const auto result = detector.estimate(filteredTone(hz, 0.04), 12000);
+        if (!result.valid || std::abs(strings::centsBetween(result.hz, hz)) >= 5.0) {
+            std::cerr << "Weak fundamental sweep frequency: " << hz << " Hz\n";
+            expect(false, "A dominant out-of-band harmonic hid the fundamental");
+        }
     }
 
     for (double invalid : {nan, infinity, -infinity, 0.0, -1.0}) {
@@ -217,4 +252,5 @@ int main() {
     std::cout << "All tests passed.\n";
     return 0;
 }
+
 

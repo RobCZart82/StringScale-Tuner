@@ -107,15 +107,17 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         return std::max(0.0, middle + 0.5 * (right - left) * offset
                                       + 0.5 * curvature * offset * offset);
     };
-    const auto hasFundamental = [&](double hz, double upperHz) {
+    const auto hasFundamental = [&](double hz, double upperHz, bool requireWindowEnergy = false) {
         double lowerReal = 0.0, lowerImaginary = 0.0;
         double upperReal = 0.0, upperImaginary = 0.0;
+        double windowedEnergy = 0.0;
         constexpr double pi = 3.14159265358979323846;
         for (std::size_t i = 0; i < x.size(); ++i) {
             const double angle = 2.0 * pi * hz * i / sampleRate;
             const double upperAngle = 2.0 * pi * upperHz * i / sampleRate;
             const double window = 0.5 - 0.5 * std::cos(2.0 * pi * i / (x.size() - 1));
             const double sample = window * x[i];
+            windowedEnergy += sample * sample;
             lowerReal += sample * std::cos(angle);
             lowerImaginary += sample * std::sin(angle);
             upperReal += sample * std::cos(upperAngle);
@@ -126,7 +128,10 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         // Require a measurable component at the proposed fundamental, at least
         // 3% of the competing harmonic's amplitude. Hann tapering limits leakage
         // from the strong upper tone into a nonexistent lower component.
-        return lowerPower > upperPower * 0.03 * 0.03;
+        // The relaxed ceiling crossing also needs evidence relative to the
+        // whole window: both projections can be tiny for an unrelated tone.
+        const double energyFloor = requireWindowEnergy ? 0.0002 * x.size() * windowedEnergy : 0.0;
+        return lowerPower > std::max(upperPower * 0.03 * 0.03, energyFloor);
     };
     while (2 * bestLag - 2 <= maxLag) {
         const int first = std::max(bestLag + 1, 2 * bestLag - 2);
@@ -138,12 +143,18 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         // sample must not make its doubled period appear intrinsically better.
         const double currentMismatch = minimumMismatch(bestLag);
         const double candidateMismatch = minimumMismatch(candidateLag);
-        if (currentMismatch - candidateMismatch < 0.005 ||
-            candidateMismatch > currentMismatch * 0.5) break;
+        const double candidateHz = sampleRate / refinedLag(candidateLag);
+        // If the short candidate is out of band, verify the in-band octave
+        // spectrally even when the period scores are close.
+        const bool crossesCeiling = sampleRate / refinedLag(bestLag) > maxHz * boundaryRatio &&
+                                    candidateHz <= maxHz * boundaryRatio;
+        const bool improvedMismatch = currentMismatch - candidateMismatch >= 0.005 &&
+                                      candidateMismatch <= currentMismatch * 0.5;
+        if (!crossesCeiling && !improvedMismatch) break;
+        if (cmnd[candidateLag] > 0.27) break;
         // Rich harmonic spectra can defeat parabolic mismatch interpolation.
         // A better doubled-period score alone is insufficient evidence.
-        const double candidateHz = sampleRate / refinedLag(candidateLag);
-        if (!hasFundamental(candidateHz, 2 * candidateHz)) break;
+        if (!hasFundamental(candidateHz, 2 * candidateHz, !improvedMismatch)) break;
         bestLag = candidateLag;
     }
 
@@ -154,16 +165,17 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
     // a longer multiple of that period is not a separate in-band tone.
     // Short periods have fewer samples per cycle, so interpolation error
     // can be larger than at a longer multiple even for a pure tone.
-    constexpr double shortPeriodMismatchCeiling = 0.03;
     const int lastShortLag = std::min(bestLag - 1, static_cast<int>(std::ceil(shortestAllowedPeriod)));
     for (int lag = 2; lag <= lastShortLag; ++lag) {
         if (cmnd[lag] > cmnd[lag - 1] || cmnd[lag] > cmnd[lag + 1] ||
-            minimumMismatch(lag) > std::max(shortPeriodMismatchCeiling, minimumMismatch(bestLag) + 0.001)) continue;
+            minimumMismatch(lag) > threshold) continue;
         const double shorterPeriod = refinedLag(lag);
         const double multiple = std::round(period / shorterPeriod);
+        // The longer period gives a steadier frequency for the projection.
+        const double harmonicHz = multiple * hz;
         if (shorterPeriod < shortestAllowedPeriod && multiple >= 2 &&
             std::abs(period - multiple * shorterPeriod) < 0.5 * multiple &&
-            !hasFundamental(hz, sampleRate / shorterPeriod))
+            harmonicHz < sampleRate / 2.0 && !hasFundamental(hz, harmonicHz))
             return result;
     }
 
@@ -179,4 +191,5 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
 }
 
 } // namespace strings
+
 
