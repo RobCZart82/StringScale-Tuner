@@ -12,7 +12,7 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
                                        double maxHz) const {
     PitchEstimate result;
     if (sampleRate <= 0 || !std::isfinite(minHz) || !std::isfinite(maxHz) ||
-        minHz <= 0 || minHz >= maxHz || data.size() < 512 ||
+        minHz <= 0 || minHz >= maxHz || maxHz >= sampleRate / 2.0 || data.size() < 512 ||
         data.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))
         return result;
 

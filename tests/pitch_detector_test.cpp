@@ -65,6 +65,12 @@ std::vector<float> filteredOddHarmonics(double hz, double phase) {
 int main() {
     strings::PitchDetector detector;
     const auto knownTone = signal(110.0, 12000);
+    expect(detector.estimate(knownTone, 12000, 25.0, 5999.0).valid,
+           "An upper bound below Nyquist must be accepted");
+    for (double maxHz : {6000.0, 6001.0}) {
+        expect(!detector.estimate(knownTone, 12000, 25.0, maxHz).valid,
+               "An upper bound at or above Nyquist must be rejected");
+    }
     for (double endpoint : {25.0, 700.0}) {
         const auto estimate = detector.estimate(signal(endpoint, 12000), 12000, 25, 700);
         expect(estimate.valid && std::abs(strings::centsBetween(estimate.hz, endpoint)) < 0.01,

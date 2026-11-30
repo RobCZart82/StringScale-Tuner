@@ -14,6 +14,7 @@ struct PitchEstimate {
 // implementation. No third-party pitch detector code is incorporated.
 class PitchDetector {
 public:
+    // Requires 0 < minHz < maxHz < sampleRate / 2. Invalid input returns an invalid estimate.
     PitchEstimate estimate(const std::vector<float>& mono,
                            int sampleRate,
                            double minHz = 25.0,

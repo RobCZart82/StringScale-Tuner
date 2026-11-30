@@ -15,9 +15,9 @@ jobs:
     name: Qt 6.5 compatibility
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install baseline Qt
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4
         with:
           version: '6.5.3'
           modules: qtmultimedia
@@ -42,9 +42,9 @@ jobs:
             qt_arch: clang_64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4
         with:
           version: '6.8.3'
           arch: ${{ matrix.qt_arch }}
@@ -61,7 +61,7 @@ jobs:
       - name: Test pitch engine
         run: ctest --test-dir build -C Release --output-on-failure
       - name: Upload rendered GUI previews
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: GUI-${{ matrix.platform }}-${{ github.run_number }}
           path: build/gui-previews/*.png
@@ -136,14 +136,14 @@ jobs:
           sudo /usr/sbin/installer -pkg "${{ steps.installer.outputs.installer_path }}" -target /
           python3 scripts/smoke_installer.py --root /Applications --platform macos-arm64 --expected-info build/build-info.json --payload-inventory "${{ steps.installer.outputs.installer_inventory }}" --preview-out "$RUNNER_TEMP/installer-previews"
       - name: Upload installer audit data separately
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Installer-audit-${{ matrix.platform }}-${{ github.run_number }}
           path: ${{ steps.installer.outputs.installer_inventory }}
           if-no-files-found: error
           retention-days: 30
       - name: Upload native test installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ steps.package.outputs.artifact_name }}-installer
           path: |
@@ -153,7 +153,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Upload downloadable preview
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ steps.package.outputs.artifact_name }}-developer
           path: |
@@ -166,8 +166,8 @@ jobs:
     needs: desktop
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: StringScaleTuner-*-build${{ github.run_number }}-installer
           path: installers
