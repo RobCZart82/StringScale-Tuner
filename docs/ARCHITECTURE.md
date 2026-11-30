@@ -113,3 +113,10 @@ derived from QAudioSource so the QAudio-to-QtAudio namespace change does not
 break this baseline. The microphone permission API is compiled only when the
 Qt build enables its permissions feature. A dedicated Qt 6.5.3 CI job builds the application and runs
 the regression tests alongside the packaged Qt 6.8.3 platform builds.
+
+### Input channel preferences
+
+The selected channel is saved per device when changed in the Audio dialog.
+If the active format temporarily exposes fewer channels, capture uses the
+first channel and retains the saved preference. Reopening the device restores
+the preferred channel when the active format exposes it again.

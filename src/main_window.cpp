@@ -249,7 +249,7 @@ void MainWindow::selectInput(bool persistDevice) {
             const int requested=QSettings().value(channelKey,0).toInt();
             if(capture_.start(device,requested)){
                 channelCount_=capture_.channelCount();inputChannel_=capture_.inputChannel();
-                QSettings().setValue(channelKey,inputChannel_);
+                // A temporary channel fallback must not overwrite the saved preference.
                 emit inputChannelsChanged();status_=Status::Listening;refreshStatus();
             }
             return;

@@ -4,6 +4,11 @@
 #include <span>
 
 namespace strings {
+// The active format may expose fewer channels than the device did before.
+inline int effectiveInputChannel(int preferred, int available) {
+    return preferred >= 0 && preferred < available ? preferred : 0;
+}
+
 struct InputFrame {
     float sample = 0;
     double peak = 0;
