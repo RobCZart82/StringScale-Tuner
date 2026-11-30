@@ -1,5 +1,14 @@
 # Fejlesztési és javítási napló
 
+## 2026-11-30 – bemeneti csatorna megőrzése formátumváltáskor
+
+Ha az interfész átmenetileg kevesebb csatornát kínál, a hangoló az első
+csatornán folytatja a mérést. Az automatikus visszaesés nem írja felül a
+kiválasztott csatornát. Újranyitáskor az eredeti csatorna visszaáll, amint
+az elérhető. A Hang ablakban kézzel választott csatorna továbbra is mentődik.
+A fej nélküli bemeneti teszt ellenőrzi a visszaesést és az eredeti csatorna
+újbóli kiválasztását.
+
 ## 2026-11-30 – macOS telepítési minimum regressziós tesztje
 
 A teszt a tényleges PKG-építési útvonalon ellenőrzi, hogy a `productbuild`

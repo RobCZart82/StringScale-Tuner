@@ -43,7 +43,7 @@ bool AudioCapture::start(const QAudioDevice& device, int channel) {
         return false;
     }
 
-    inputChannel_ = channel >= 0 && channel < format_.channelCount() ? channel : 0;
+    inputChannel_ = strings::effectiveInputChannel(channel, format_.channelCount());
     channelSamples_.resize(format_.channelCount());
     source_ = std::make_unique<QAudioSource>(device, format_);
     // Keep the platform-specific buffer moderately small; the analysis window

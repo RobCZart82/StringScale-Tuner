@@ -12,6 +12,13 @@ void expect(bool condition, const char* message) {
     if (!condition) { std::cerr << message << '\n'; std::exit(1); }
 }
 int main() {
+    constexpr int preferred = 3;
+    if (strings::effectiveInputChannel(preferred, 2) != 0 ||
+        strings::effectiveInputChannel(preferred, 4) != preferred ||
+        strings::effectiveInputChannel(-1, 4) != 0) {
+        std::cerr << "Input channel fallback or restoration failed\n";
+        return 1;
+    }
     const std::array<float, 2> left{0.6f,0.0f};
     expect(std::abs(strings::selectInputFrame(left,0).sample-0.6f)<1e-6,"Silent right channel must not halve left signal");
     expect(strings::selectInputFrame(left,1).sample==0,"Right must remain silent when selected");
