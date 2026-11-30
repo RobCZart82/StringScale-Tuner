@@ -110,12 +110,12 @@ int main() {
 
     // Match the capture prefilter and 48-to-12 kHz cadence. Discard its
     // startup transient before checking a full rolling window.
-    const auto filteredTone = [](double hz, double fundamental) {
+    const auto filteredTone = [](double hz, double fundamental, double phase = 0.0) {
         PitchPrefilter filter;
         std::vector<float> samples;
         samples.reserve(4096);
         for (int i = 0; i < 18432; ++i) {
-            const double angle = 2 * pi * hz * i / 48000.0;
+            const double angle = 2 * pi * hz * i / 48000.0 + phase;
             const double sample = 0.5 * (fundamental * std::sin(angle) +
                                          std::sin((fundamental > 0 ? 2 : 1) * angle));
             const double filtered = filter.process(sample, 48000);
@@ -129,6 +129,10 @@ int main() {
             std::cerr << "Out-of-band sweep frequency: " << hz << " Hz\n";
             expect(false, "Filtered high tone produced a false pitch");
         }
+    }
+    for (double hz : {3500.0, 3503.0, 3510.0, 3520.0}) {
+        expect(!detector.estimate(filteredTone(hz, 0, 0.7), 12000).valid,
+               "Spectral leakage must not create an in-band octave");
     }
     for (int hz = 352; hz <= 696; hz += 2) {
         const auto result = detector.estimate(filteredTone(hz, 0.04), 12000);

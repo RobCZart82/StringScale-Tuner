@@ -107,15 +107,17 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         return std::max(0.0, middle + 0.5 * (right - left) * offset
                                       + 0.5 * curvature * offset * offset);
     };
-    const auto hasFundamental = [&](double hz, double upperHz) {
+    const auto hasFundamental = [&](double hz, double upperHz, bool requireWindowEnergy = false) {
         double lowerReal = 0.0, lowerImaginary = 0.0;
         double upperReal = 0.0, upperImaginary = 0.0;
+        double windowedEnergy = 0.0;
         constexpr double pi = 3.14159265358979323846;
         for (std::size_t i = 0; i < x.size(); ++i) {
             const double angle = 2.0 * pi * hz * i / sampleRate;
             const double upperAngle = 2.0 * pi * upperHz * i / sampleRate;
             const double window = 0.5 - 0.5 * std::cos(2.0 * pi * i / (x.size() - 1));
             const double sample = window * x[i];
+            windowedEnergy += sample * sample;
             lowerReal += sample * std::cos(angle);
             lowerImaginary += sample * std::sin(angle);
             upperReal += sample * std::cos(upperAngle);
@@ -126,7 +128,10 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         // Require a measurable component at the proposed fundamental, at least
         // 3% of the competing harmonic's amplitude. Hann tapering limits leakage
         // from the strong upper tone into a nonexistent lower component.
-        return lowerPower > upperPower * 0.03 * 0.03;
+        // The relaxed ceiling crossing also needs evidence relative to the
+        // whole window: both projections can be tiny for an unrelated tone.
+        const double energyFloor = requireWindowEnergy ? 0.0002 * x.size() * windowedEnergy : 0.0;
+        return lowerPower > std::max(upperPower * 0.03 * 0.03, energyFloor);
     };
     while (2 * bestLag - 2 <= maxLag) {
         const int first = std::max(bestLag + 1, 2 * bestLag - 2);
@@ -143,12 +148,13 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         // spectrally even when the period scores are close.
         const bool crossesCeiling = sampleRate / refinedLag(bestLag) > maxHz * boundaryRatio &&
                                     candidateHz <= maxHz * boundaryRatio;
-        if (!crossesCeiling && (currentMismatch - candidateMismatch < 0.005 ||
-            candidateMismatch > currentMismatch * 0.5)) break;
+        const bool improvedMismatch = currentMismatch - candidateMismatch >= 0.005 &&
+                                      candidateMismatch <= currentMismatch * 0.5;
+        if (!crossesCeiling && !improvedMismatch) break;
         if (cmnd[candidateLag] > 0.27) break;
         // Rich harmonic spectra can defeat parabolic mismatch interpolation.
         // A better doubled-period score alone is insufficient evidence.
-        if (!hasFundamental(candidateHz, 2 * candidateHz)) break;
+        if (!hasFundamental(candidateHz, 2 * candidateHz, !improvedMismatch)) break;
         bestLag = candidateLag;
     }
 

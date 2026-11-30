@@ -10,7 +10,13 @@ periódusból származik. Amikor a rövid periódus a sávon kívül esik, a
 becslő a sávon belüli oktávjelölt energiáját is ellenőrzi.
 
 A 352–696 Hz közötti, második felhanghoz képest 4%-os alaphanggal futó
-173 előszűrt próba mindegyike átment az 5 centes határon. Mindkét
+173 előszűrt próba mindegyike átment az 5 centes határon. A review által jelzett 3500–3520 Hz-es esetekhez külön regresszió
+készült. A lazább periódusfeltétellel vizsgált oktávjelölt energiáját
+a teljes ablak energiájához is viszonyítjuk. A 2202–4000 Hz-es,
+2 Hz-es lépésű bővített söprésben továbbra is maradt 65 téves találat
+900 pontból, 0,7 radián kezdőfázissal.
+
+Mindkét
 söprés a natív DSP-teszt része. Az élő hardveres elfogadás és a végső
 kiadási csomag licencellenőrzése külön nyitott.
 
