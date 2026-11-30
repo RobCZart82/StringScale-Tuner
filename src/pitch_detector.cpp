@@ -152,10 +152,13 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
     const double shortestAllowedPeriod = sampleRate / (maxHz * boundaryRatio);
     // If the first near-exact repeat lies above the frequency ceiling,
     // a longer multiple of that period is not a separate in-band tone.
+    // Short periods have fewer samples per cycle, so interpolation error
+    // can be larger than at a longer multiple even for a pure tone.
+    constexpr double shortPeriodMismatchCeiling = 0.03;
     const int lastShortLag = std::min(bestLag - 1, static_cast<int>(std::ceil(shortestAllowedPeriod)));
     for (int lag = 2; lag <= lastShortLag; ++lag) {
         if (cmnd[lag] > cmnd[lag - 1] || cmnd[lag] > cmnd[lag + 1] ||
-            minimumMismatch(lag) > minimumMismatch(bestLag) + 0.001) continue;
+            minimumMismatch(lag) > shortPeriodMismatchCeiling) continue;
         const double shorterPeriod = refinedLag(lag);
         const double multiple = std::round(period / shorterPeriod);
         if (shorterPeriod < shortestAllowedPeriod && multiple >= 2 &&

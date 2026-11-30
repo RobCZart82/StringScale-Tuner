@@ -189,7 +189,7 @@ public:
         }
         require(pitch == 0, "sparse input held an expired pitch beyond 220 ms");
 
-        for (double hz : {880.0, 1000.0, 1320.0}) {
+        for (double hz : {828.0, 840.0, 880.0, 889.0, 1000.0, 1320.0}) {
             capture.resetAnalysis();
             capture.processBytes(tone(24000, hz, 0.5), 11000);
             capture.updateMeasurementsAt(11000);
