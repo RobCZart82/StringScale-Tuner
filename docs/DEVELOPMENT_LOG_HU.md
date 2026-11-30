@@ -1,5 +1,17 @@
 # Fejlesztési és javítási napló
 
+## 2026-11-30 – a capture szűrő erősebb stopsávi csillapítása
+
+A #52 után a többszörös periódusok még adhattak hamis hangot erős,
+2200 Hz feletti jelből. A ritkítás előtti Butterworth szűrő 12. rendű,
+1,1 kHz-es határfrekvenciával. A hangoló keresési sávja 25–700 Hz.
+
+Az ellenőrzés 704–5998 Hz között, 2 Hz-es lépésekben, 0,95 csúcsszinttel
+és 0,7 radián kezdőfázissal, 44,1/48/96 kHz-es bemeneten egyetlen hamis
+találatot sem adott (7944 próba). A CI-tesztbe bekerült a 2202–4000 Hz-es
+söprés és az eltérő mintavételek célzott esetei. Az élő hardveres próba
+és a végső csomag licencmellékleteinek ellenőrzése továbbra is nyitott.
+
 ## 2026-11-30 – a felső pitch-határ regresszióinak lezárása
 
 A #51 javítása a 704–2200 Hz közötti előszűrt söprésben 225-ről 36-ra

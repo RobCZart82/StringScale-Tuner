@@ -14,7 +14,7 @@ not the original source-package snapshot.
    changes update that preference, including before a permission prompt completes.
    Nonfinite selected samples are rejected;
    unrelated channels are not mixed into the measurement.
-3. An eighth-order Butterworth low-pass with a 1.5 kHz cutoff precedes the
+3. An twelfth-order Butterworth low-pass with a 1.1 kHz cutoff precedes the
    phase-accumulator decimator to 12,000 samples/second. Four biquad sections
    suppress out-of-band tones that could otherwise alias into the 25–700 Hz
    analysis band. Coefficients are prepared when the capture rate changes.

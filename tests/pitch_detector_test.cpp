@@ -108,19 +108,24 @@ int main() {
                "A strong out-of-band harmonic must not hide a measurable fundamental");
     }
 
-    // Match the capture prefilter and 48-to-12 kHz cadence. Discard its
+    // Match the capture prefilter and decimation cadence. Discard its
     // startup transient before checking a full rolling window.
-    const auto filteredTone = [](double hz, double fundamental, double phase = 0.0) {
+    const auto filteredTone = [](double hz, double fundamental, double phase = 0.0,
+                                 int inputRate = 48000, double amplitude = 0.5) {
         PitchPrefilter filter;
         std::vector<float> samples;
         samples.reserve(4096);
-        for (int i = 0; i < 18432; ++i) {
-            const double angle = 2 * pi * hz * i / 48000.0 + phase;
-            const double sample = 0.5 * (fundamental * std::sin(angle) +
+        int cadence = 0;
+        for (int i = 0; samples.size() < 4096; ++i) {
+            const double angle = 2 * pi * hz * i / inputRate + phase;
+            const double sample = amplitude * (fundamental * std::sin(angle) +
                                          std::sin((fundamental > 0 ? 2 : 1) * angle));
-            const double filtered = filter.process(sample, 48000);
-            if (i >= 2048 && i % 4 == 3)
-                samples.push_back(static_cast<float>(filtered));
+            const double filtered = filter.process(sample, inputRate);
+            cadence += 12000;
+            if (cadence >= inputRate) {
+                cadence -= inputRate;
+                if (i >= inputRate / 24) samples.push_back(static_cast<float>(filtered));
+            }
         }
         return samples;
     };
@@ -128,6 +133,16 @@ int main() {
         if (detector.estimate(filteredTone(hz, 0), 12000).valid) {
             std::cerr << "Out-of-band sweep frequency: " << hz << " Hz\n";
             expect(false, "Filtered high tone produced a false pitch");
+        }
+    }
+    for (int hz = 2202; hz <= 4000; hz += 2) {
+        expect(!detector.estimate(filteredTone(hz, 0, 0.7, 48000, 0.95), 12000).valid,
+               "A near-full-scale high tone must not create a false pitch");
+    }
+    for (int inputRate : {44100, 96000}) {
+        for (double hz : {2636.0, 2638.0, 2640.0, 2642.0, 3370.0, 3500.0, 4000.0}) {
+            expect(!detector.estimate(filteredTone(hz, 0, 0.7, inputRate, 0.95), 12000).valid,
+                   "Alternate capture rates must suppress high false pitches");
         }
     }
     for (double hz : {3500.0, 3503.0, 3510.0, 3520.0}) {
