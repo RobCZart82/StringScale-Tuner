@@ -1,5 +1,16 @@
 # Fejlesztési és javítási napló
 
+## 2026-11-30 – Nyquist-határ és reprodukálható CI-hivatkozások
+
+A `1130bc9` auditja alapján a pitch API elutasítja a Nyquist-határt elérő
+vagy meghaladó felső frekvenciahatárt. A regressziós teszt a határ alatti,
+a határon lévő és a határ feletti esetet fedi le. A hangoló 25–700 Hz-es
+alkalmazásbeli tartománya változatlan.
+
+A két workflow közvetlen Action-hivatkozásai a zöld 132-es build naplójában
+rögzített teljes commitazonosítókra mutatnak. A kézi hardveres elfogadás,
+a GUI terhelésmérése és a tényleges kiadási payload licencellenőrzése nyitott.
+
 ## 2026-11-30 – bemeneti csatorna megőrzése formátumváltáskor
 
 Ha az interfész átmenetileg kevesebb csatornát kínál, a hangoló az első
