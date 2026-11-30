@@ -37,7 +37,8 @@ not the original source-package snapshot.
    the fringe to distinguish an actual nearby outside minimum from an edge.
 5. The 65 ms GUI timer drains pending PCM and measures newly received samples.
    A packet-free tick does not mean digital silence: level is retained until
-   a 250 ms data timeout, which clears analysis history.
+   a 250 ms data timeout, which clears analysis history and reports missing audio
+   data. The deadline also applies before the first complete PCM frame.
 6. A minimum-level gate uses 3 dB hysteresis. An uncertain estimate or short level
    dip retains the last valid pitch for at most 220 ms; failures cannot renew it.
    Ticks with too few new analysis frames also enforce that deadline.
@@ -56,13 +57,13 @@ future work. Hardware results are recorded separately in HARDWARE_TEST_RESULTS_H
 
 - The measured note includes its octave. No Hz readout is shown in the GUI.
 - The target is the nearest string reference in the selected tuning preset,
-  using absolute cents distance. Reference calibration is internal/legacy state;
-  there is no public A4-frequency control in the current interface.
+  using absolute cents distance. The Audio dialog exposes the A4 reference from
+  430 to 450 Hz in 0.1 Hz steps, with a 440 Hz default.
 - The theme-colored circular marker is linear in log2(pitch) on the horizontal
   scale. Its range extends an octave below/above the selected reference range.
 - The analog needle remains visible for a valid estimate and clamps at +/-50
   cents. Larger deviations get directional, out-of-range text; they are not hidden.
-- The green in-tune message uses a +/-2 cent tolerance against the selected
+- The colored zone and the in-tune message use the same +/-2 cent tolerance against the selected
   nearest reference. The measured note and target string are displayed separately.
 - The app cannot infer which physical string the player intended to tune. A wrong
   octave can coincide with another valid reference; inspect both note/octave and

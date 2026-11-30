@@ -1,6 +1,6 @@
 # User manuals
 
-Two 8-page colour PDF manuals in Hungarian and English, updated for the 1.0.0 release candidate. The installed About dialog identifies the exact version and build.
+Two 8-page colour PDF manuals in Hungarian and English, updated for the 1.0.0 release candidate. The installed About dialog shows the version and short source revision. The installer filename and manifest carry the CI run number.
 They cover Windows EXE/macOS PKG installation, current ZIP previews, input/channel
 selection, the three displays, standard/Drop D tuning, themes/languages and support.
 

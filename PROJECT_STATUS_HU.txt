@@ -1,9 +1,11 @@
-StringScale Tuner - aktuális állapot, 2026-11-08
+StringScale Tuner - aktuális állapot, 2026-11-30
 
 A 0.2.0-alpha.1 kiadás megjelent 2026-11-07-én, build 84.
 Forrás: 4932abdd12c11545d92dd12ba3ab7b02e087cfca.
 https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1
 
+A main alapértelmezett buildje 1.0.0-rc.1. A 113-as RC build telepítője
+és alkalmazása Windows x64-en és Apple Siliconon működött a kézi próbán.
 A következő tervezett kiadás 1.0.0 stabil. Az előtte javítandó hibák,
 ellenőrzési eredmények és fejlesztési feladatok: docs/RELEASE_1_0_AUDIT_HU.md.
 A publikált build Windows 10 Intel és macOS Tahoe M1 próbája sikeres volt

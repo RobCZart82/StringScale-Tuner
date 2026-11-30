@@ -18,7 +18,29 @@ static void require(bool condition, const char* message) {
 class AudioCaptureTest {
 public:
     static void run() {
-        // Signal receivers outlive capture, which also emits reset on shutdown.
+        int teardownSignals = 0;
+        {
+            AudioCapture temporary;
+            QObject::connect(&temporary, &AudioCapture::pitchReady,
+                             [&](double, double) { ++teardownSignals; });
+            QObject::connect(&temporary, &AudioCapture::levelReady,
+                             [&](double, double, bool) { ++teardownSignals; });
+        }
+        require(teardownSignals == 0, "capture destructor emitted a GUI update");
+
+        {
+            AudioCapture waiting;
+            waiting.measureTimer_.stop();
+            waiting.openedAtMs_ = 0;
+            int stalledNotifications = 0;
+            QObject::connect(&waiting, &AudioCapture::inputStalled,
+                             [&](bool stalled) { if (stalled) ++stalledNotifications; });
+            waiting.updateMeasurementsAt(249);
+            require(stalledNotifications == 0, "startup deadline fired too early");
+            waiting.updateMeasurementsAt(250);
+            waiting.updateMeasurementsAt(500);
+            require(stalledNotifications == 1, "missing first packet was not reported once");
+        }
         double pitch = 0, level = -120;
         int pitchClears = 0, levelClears = 0;
         AudioCapture capture;
@@ -54,6 +76,9 @@ public:
             if (now >= 390) require(std::abs(pitch - 146.8324) < 0.5, "steady D3 blinked between packets");
         }
         require(pitchClears == startupPitchClears && levelClears == 0, "packet jitter emitted false silence");
+        std::vector<bool> transportChanges;
+        const auto transportConnection = QObject::connect(&capture, &AudioCapture::inputStalled,
+                         [&](bool stalled) { transportChanges.push_back(stalled); });
         const int last = capture.lastAudioMs_;
         capture.updateMeasurementsAt(last + 195);
         require(pitch > 0 && level > -120, "short gap cleared display");
@@ -63,6 +88,9 @@ public:
         capture.processBytes(tone(4800, 329.6276), last + 300);
         capture.updateMeasurementsAt(last + 300);
         require(pitch == 0, "resumption reused pre-stall pitch window");
+        require(transportChanges == std::vector<bool>{true, false},
+                "transport stall and recovery were not reported in order");
+        QObject::disconnect(transportConnection);
         capture.processBytes(tone(16000, 329.6276), last + 400);
         capture.updateMeasurementsAt(last + 400);
         require(std::abs(pitch - 329.6276) < 0.7, "resumed E4 not recognized");
@@ -160,6 +188,13 @@ public:
             capture.updateMeasurementsAt(10000 + tick * 65);
         }
         require(pitch == 0, "sparse input held an expired pitch beyond 220 ms");
+
+        for (double hz : {880.0, 1000.0, 1320.0}) {
+            capture.resetAnalysis();
+            capture.processBytes(tone(24000, hz, 0.5), 11000);
+            capture.updateMeasurementsAt(11000);
+            require(pitch == 0, "out-of-band input was reported at a lower octave");
+        }
 
         // Verify anti-alias rejection and the passband through the PCM adapter.
         for (int rate : {12000, 22050, 44100, 48000, 96000}) {

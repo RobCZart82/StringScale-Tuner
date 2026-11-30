@@ -1,4 +1,6 @@
-# StringScale Tuner — v0.2.0-alpha.1 (próbaverzió)
+# StringScale Tuner
+
+**Publikált letöltés:** `v0.2.0-alpha.1` · **A `main` alapértelmezett buildje:** `1.0.0-rc.1`.
 
 [English](README.md) | Magyar
 

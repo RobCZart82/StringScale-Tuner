@@ -28,6 +28,7 @@ public:
     bool setInputChannel(int channel);
     int inputChannel() const { return inputChannel_; }
     int channelCount() const { return source_ ? format_.channelCount() : 0; }
+    bool isOpen() const { return input_ != nullptr; }
     void stop();
     void setMinimumLevelDb(double db) { minimumLevelDb_ = db; }
     void setWarningPeakDb(double db) { warningPeakDb_ = db; }
@@ -37,6 +38,7 @@ public:
 signals:
     void levelReady(double rmsDb, double peakDb, bool clipped);
     void pitchReady(double frequencyHz, double confidence);
+    void inputStalled(bool stalled);
     void errorOccurred(const QString& explanation);
 
 private slots:
@@ -52,6 +54,7 @@ private:
     void acceptSample(float sample);
     void resetPitchWindow();
     void resetAnalysis();
+    void stopSource();
     std::unique_ptr<QAudioSource> source_;
     QIODevice* input_ = nullptr; // Owned by QAudioSource.
     QAudioFormat format_;
@@ -61,6 +64,8 @@ private:
     QTimer measureTimer_;
     QElapsedTimer clock_;
     qint64 lastAudioMs_ = -1;
+    qint64 openedAtMs_ = -1;
+    bool stalled_ = false;
     qint64 lastPitchMs_ = -1;
     bool gateOpen_ = false;
     static constexpr qint64 kInputTimeoutMs = 250;

@@ -4,7 +4,7 @@ MAGYAR / ENGLISH
 MAGYAR
 
 Ingyenes, önálló gitár- és basszushangoló Windows x64 és macOS Apple Silicon
-rendszerekhez. A magyar és angol, képes PDF-kézikönyvet a manuals mappában találod. A pontos verzió és build a Névjegyben látható.
+rendszerekhez. A magyar és angol, képes PDF-kézikönyvet a manuals mappában találod. A verzió és a rövid forrásazonosító a Névjegyben látható. A CI futásszáma a telepítő fájlnevében és a csomag manifestjében szerepel.
 
 Indítás: Windows alatt a Start menüből; macOS-en az Alkalmazások mappából.
 Válaszd ki az audiointerfészt, a megfelelő bemeneti csatornát és a hangolási
@@ -39,7 +39,7 @@ bekapcsolva. Felügyelt gép tiltásánál kérd a rendszergazda segítségét.
 ENGLISH
 
 Free standalone guitar and bass tuner for Windows x64 and macOS Apple Silicon.
-Illustrated Hungarian and English PDF user manuals are in the manuals folder. See About for the exact version and build.
+Illustrated Hungarian and English PDF user manuals are in the manuals folder. See About for the version and short source revision. The installer filename and package manifest carry the CI run number.
 
 Launch from the Windows Start menu or macOS Applications. Select your audio
 interface, input channel and tuning profile. Pluck one string at a time.

@@ -1,5 +1,23 @@
 # Fejlesztési és javítási napló
 
+## 2026-11-30 – ismételt audit és javítások az 1.0.0 előtt
+
+Az audit alapja a `2a200d92` commit. Felülvizsgáltuk a hangmagasság-becslést,
+a Qt bemenet életciklusát, a macOS telepítő követelményeit és a kiadási útmutatókat.
+
+| Prioritás | Talált probléma és változás |
+| --- | --- |
+| P1 | A 880, 1000 és 1320 Hz-es próbajel hamis oktávot adott. A detektor megvizsgálja, hogy a jelölt egy tartományon kívüli rövidebb periódus többszöröse-e. Regressziós teszt védi a három mért esetet. |
+| P1 | Bezáráskor a capture destruktora GUI-frissítést küldött a lebontás alatt álló ablaknak. A destruktor jelzés nélkül állítja le a forrást, a felhasználói leállítás továbbra is törli a kijelzést. |
+| P2 | Másik hangeszköz csatlakoztatása újraindította az aktív bemenetet. A listafrissítés megtartja a nyitott, változatlan bemenetet. |
+| P2 | Csomag nélküli adatfolyamnál a „Figyelek…” felirat megmaradt. Az első teljes PCM-keretre és a későbbi szünetekre is érvényes a 250 ms-os határidő. Az első új keret visszaállítja a figyelő állapotot. |
+| P2 | A PKG fix 12.0-s minimuma eltérhetett az egyedileg fordított appétól. A telepítő most az app `LSMinimumSystemVersion` értékét használja. |
+| P3 | A színes zóna ±3 centes volt, a „Jól szól!” állapot ±2 centes. A két kijelzés most ugyanazt a ±2 centes határt használja. |
+
+Frissült az A4-kalibráció leírása, a publikált alpha és az aktuális RC megjelölése,
+a Névjegy forrásazonosítójának magyarázata és a stabil kiadás két nyelvű menete.
+Az élő bemenet és az alpha → 1.0.0 frissítés hardveres elfogadása továbbra is nyitott.
+
 ## 2026-11-17 – kiadási verzióadatok regressziós tesztje
 
 A verzió- és csatornaképzés közös CMake-modulba került. Az új CTest a

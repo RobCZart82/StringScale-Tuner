@@ -77,6 +77,11 @@ int main() {
 
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double infinity = std::numeric_limits<double>::infinity();
+    for (double hz : {880.0, 1000.0, 1320.0}) {
+        expect(!detector.estimate(signal(hz, 12000), 12000, 25.0, 700.0).valid,
+               "Out-of-band tone must not be reported at a lower octave");
+    }
+
     for (double invalid : {nan, infinity, -infinity, 0.0, -1.0}) {
         expect(!detector.estimate(knownTone, 12000, invalid, 700.0).valid,
                "Invalid minimum frequency must be rejected");

@@ -46,7 +46,7 @@ void AnalogGauge::paintEvent(QPaintEvent*) {
     for (int c=-50;c<=50;++c) { auto pt=point(origin,radius,c); if(c==-50) arc.moveTo(pt); else arc.lineTo(pt); }
     p.setPen(QPen(palette().color(QPalette::Mid),3)); p.drawPath(arc);
     QPainterPath zone;
-    for(int c=-3;c<=3;++c) {auto pt=point(origin,radius-9,c); if(c==-3) zone.moveTo(pt); else zone.lineTo(pt);}
+    for(int c=-strings::kInTuneCents;c<=strings::kInTuneCents;++c) {auto pt=point(origin,radius-9,c); if(c==-strings::kInTuneCents) zone.moveTo(pt); else zone.lineTo(pt);}
     p.setPen(QPen(accent(this),16)); p.drawPath(zone);
     for(int c=-50;c<=50;c+=5) {
         bool major=c%25==0;

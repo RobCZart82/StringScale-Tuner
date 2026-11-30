@@ -146,7 +146,22 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         bestLag = candidateLag;
     }
 
-    const double hz = static_cast<double>(sampleRate) / refinedLag(bestLag);
+    const double period = refinedLag(bestLag);
+    const double shortestAllowedPeriod = sampleRate / (maxHz * boundaryRatio);
+    // If the first near-exact repeat lies above the frequency ceiling,
+    // a longer multiple of that period is not a separate in-band tone.
+    const int lastShortLag = std::min(bestLag - 1, static_cast<int>(std::ceil(shortestAllowedPeriod)));
+    for (int lag = 2; lag <= lastShortLag; ++lag) {
+        if (cmnd[lag] > cmnd[lag - 1] || cmnd[lag] > cmnd[lag + 1] ||
+            minimumMismatch(lag) > minimumMismatch(bestLag) + 0.001) continue;
+        const double shorterPeriod = refinedLag(lag);
+        const double multiple = std::round(period / shorterPeriod);
+        if (shorterPeriod < shortestAllowedPeriod && multiple >= 2 &&
+            std::abs(period - multiple * shorterPeriod) < 0.5 * multiple)
+            return result;
+    }
+
+    const double hz = static_cast<double>(sampleRate) / period;
     // Interpolation can place an endpoint tone just outside the requested
     // interval (about 3 cents at 700 Hz / 12 kHz). Allow a 5-cent fringe
     // and snap only those endpoint estimates back into the stated interval.

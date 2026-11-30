@@ -56,7 +56,7 @@ private:
     int inputChannel_ = 0;
     int channelCount_ = 0;
 
-    enum class Status { Listening, NoInput, Denied, Error, Preview };
+    enum class Status { Listening, Stalled, NoInput, Denied, Error, Preview };
     Status status_ = Status::Listening;
     QString errorKey_;
     QPointer<QDialog> settingsDialog_, audioDialog_, aboutDialog_;
