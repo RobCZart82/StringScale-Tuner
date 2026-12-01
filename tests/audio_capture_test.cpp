@@ -214,13 +214,14 @@ public:
         for (int rate : {12000, 22050, 44100, 48000, 96000}) {
             capture.format_.setSampleRate(rate);
             for (double hz : {30.867706, 82.406889, 329.627557,
+                              1299.0, 1558.0, 1670.0,
                               11917.593111, 12082.406889, 23917.593111}) {
                 if (hz >= rate / 2.0) continue;
                 capture.resetAnalysis();
                 const int frames = rate / 2;
                 QByteArray pcm(frames * 2 * sizeof(float), '\0');
                 for (int i = 0; i < frames; ++i) {
-                    const float value = 0.9 * std::sin(2 * 3.141592653589793 * hz * i / rate);
+                    const float value = 0.98 * std::sin(2 * 3.141592653589793 * hz * i / rate);
                     std::memcpy(pcm.data() + i * 2 * sizeof(float), &value, sizeof(value));
                 }
                 capture.processBytes(pcm, 12000);

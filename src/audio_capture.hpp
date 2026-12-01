@@ -76,6 +76,8 @@ private:
     std::size_t ringCount_ = 0;
     PitchPrefilter prefilter_;
     double resamplePhase_ = 0.0;
+    double previousFilteredSample_ = 0.0;
+    bool hasPreviousFilteredSample_ = false;
     double sumSquares_ = 0.0;
     std::size_t blockSamples_ = 0;
     double peak_ = 0.0;

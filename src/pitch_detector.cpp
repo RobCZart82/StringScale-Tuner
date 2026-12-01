@@ -159,7 +159,7 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
     }
 
     const double period = refinedLag(bestLag);
-    const double hz = sampleRate / period;
+    double hz = sampleRate / period;
     const double shortestAllowedPeriod = sampleRate / (maxHz * boundaryRatio);
     // If the first near-exact repeat lies above the frequency ceiling,
     // a longer multiple of that period is not a separate in-band tone.
@@ -177,6 +177,22 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
             std::abs(period - multiple * shorterPeriod) < 0.5 * multiple &&
             harmonicHz < sampleRate / 2.0 && !hasFundamental(hz, harmonicHz))
             return result;
+    }
+
+    // CMND normalization skews the quadratic minimum near the upper edge.
+    // Refit the unnormalized difference valley before applying the clamp.
+    if (hz >= maxHz / boundaryRatio && hz <= maxHz * boundaryRatio &&
+        bestLag > 1 && bestLag < maxLag) {
+        const double left = difference[bestLag - 1];
+        const double middle = difference[bestLag];
+        const double right = difference[bestLag + 1];
+        const double curvature = left - 2.0 * middle + right;
+        if (curvature > 0) {
+            const double offset = std::clamp(0.5 * (left - right) / curvature, -1.0, 1.0);
+            hz = sampleRate / (bestLag + offset);
+            // Stabilize exact endpoint tones against the residual fit bias.
+            if (std::abs(std::log2(hz / maxHz)) < 0.5 / 1200.0) hz = maxHz;
+        }
     }
 
     // Interpolation can place an endpoint tone just outside the requested

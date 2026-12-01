@@ -77,6 +77,10 @@ int main() {
         expect(estimate.valid && std::abs(strings::centsBetween(estimate.hz, endpoint)) < 0.01,
                "Inclusive endpoint tone must be recognized");
     }
+    const auto nearCeiling = detector.estimate(signal(699.0, 12000), 12000, 25, 700);
+    expect(nearCeiling.valid && nearCeiling.hz < 700.0 &&
+           std::abs(strings::centsBetween(nearCeiling.hz, 699.0)) < 1.0,
+           "A tone just below the ceiling must retain its distinct frequency");
     for (double outside : {24.8, 710.0}) {
         const auto estimate = detector.estimate(signal(outside, 12000), 12000, 25, 700);
         expect(!estimate.valid, "Tone beyond endpoint tolerance must be rejected");
@@ -116,6 +120,7 @@ int main() {
         std::vector<float> samples;
         samples.reserve(4096);
         int cadence = 0;
+        double previous = 0.0;
         for (int i = 0; samples.size() < 4096; ++i) {
             const double angle = 2 * pi * hz * i / inputRate + phase;
             const double sample = amplitude * (fundamental * std::sin(angle) +
@@ -124,8 +129,10 @@ int main() {
             cadence += 12000;
             if (cadence >= inputRate) {
                 cadence -= inputRate;
-                if (i >= inputRate / 24) samples.push_back(static_cast<float>(filtered));
+                if (i >= inputRate / 24)
+                    samples.push_back(static_cast<float>(filtered + (previous - filtered) * cadence / 12000.0));
             }
+            previous = filtered;
         }
         return samples;
     };
@@ -139,8 +146,8 @@ int main() {
         expect(!detector.estimate(filteredTone(hz, 0, 0.7, 48000, 0.95), 12000).valid,
                "A near-full-scale high tone must not create a false pitch");
     }
-    for (int inputRate : {44100, 96000}) {
-        for (double hz : {2636.0, 2638.0, 2640.0, 2642.0, 3370.0, 3500.0, 4000.0}) {
+    for (int inputRate : {22050, 44100, 96000}) {
+        for (double hz : {1299.0, 1558.0, 1670.0, 2636.0, 2638.0, 2640.0, 2642.0, 3370.0, 3500.0, 4000.0}) {
             expect(!detector.estimate(filteredTone(hz, 0, 0.7, inputRate, 0.95), 12000).valid,
                    "Alternate capture rates must suppress high false pitches");
         }

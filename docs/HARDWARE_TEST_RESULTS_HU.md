@@ -77,3 +77,8 @@ visszacsatlakoztatása és a hangolási pontosság külön igazolandó.
 
 Robert a legfrissebb buildet macOS-en és Windowson is kipróbálta.
 A pontos buildszámot és a részletes eredményeket nem adta meg.
+
+## 2026-12-01 – Windows és macOS telepítési próba
+
+Robert visszajelzése szerint a telepítő és a program mindkét platformon működött.
+A buildszám és az egyes hardveres elfogadási esetek eredménye nincs megadva.
