@@ -3,7 +3,7 @@
 See the [development log](DEVELOPMENT_LOG_HU.md#2026-11-30--ismételt-audit-és-javítások-az-100-előtt) for the November 30 follow-up findings and fixes.
 
 
-## Current status after PRs 31 and 33
+## Status of earlier audit fixes
 
 A1–A6 are implemented on `main` and covered by passing regressions. PR 34 adds
 hardware-independent coverage for supported PCM formats and layouts; its
