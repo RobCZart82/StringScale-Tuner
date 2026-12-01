@@ -100,6 +100,8 @@ void AudioCapture::resetPitchWindow() {
     ringCount_ = 0;
     prefilter_.reset();
     resamplePhase_ = 0.0;
+    previousFilteredSample_ = 0.0;
+    hasPreviousFilteredSample_ = false;
     framesSinceLastEstimate_ = 0;
 }
 
@@ -123,7 +125,12 @@ void AudioCapture::acceptSample(float sample) {
     resamplePhase_ += kAnalysisRate;
     if (resamplePhase_ >= sampleRate) {
         resamplePhase_ -= sampleRate;
-        pitchRing_[ringWrite_] = static_cast<float>(filtered);
+        // Phase remaining after the crossing is the fraction of the interval
+        // between the desired output instant and this input sample.
+        const double output = hasPreviousFilteredSample_
+            ? std::lerp(filtered, previousFilteredSample_, resamplePhase_ / kAnalysisRate)
+            : filtered;
+        pitchRing_[ringWrite_] = static_cast<float>(output);
         ringWrite_ = (ringWrite_ + 1) % pitchRing_.size();
         ringCount_ = std::min(ringCount_ + 1, pitchRing_.size());
         // Only the readiness threshold matters. Keep closed-gate sessions
@@ -131,6 +138,8 @@ void AudioCapture::acceptSample(float sample) {
         if (framesSinceLastEstimate_ < kAnalysisRate / 100)
             ++framesSinceLastEstimate_;
     }
+    previousFilteredSample_ = filtered;
+    hasPreviousFilteredSample_ = true;
 }
 
 void AudioCapture::consumeAudio() {
