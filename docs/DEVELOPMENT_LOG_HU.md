@@ -1,5 +1,12 @@
 # Fejlesztési és javítási napló
 
+## 2026-12-01 – A4-referencia dokumentálása
+
+A magyar és angol README, a magyar buildútmutató, a telepített rövid
+útmutató és a kézikönyvek kiegészítése egységesen a Hang / Audio menüben
+írja le a 430–450 Hz-es A4-referenciát, 0,1 Hz-es lépésekkel és 440 Hz-es
+alapértékkel. A korábbi auditjavítások fejlécéből kikerült az elavult PR-szám.
+
 ## 2026-11-30 – a capture szűrő erősebb stopsávi csillapítása
 
 A #52 után a többszörös periódusok még adhattak hamis hangot erős,

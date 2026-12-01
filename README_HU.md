@@ -44,7 +44,7 @@ mindkét rendszer lépéseit és a más jellegű riasztásokat is ismerteti.
   négy- és öt húros basszusprofil.
 - Bemeneti eszköz és eszközönként mentett csatorna; állítható jelszintküszöbök.
 - Mentett világos/sötét téma és arányos 75/100/125/150%-os, kijelzőhöz korlátozott méret.
-- Jól olvasható magyar/angol felület, hangnévvel és oktávval, Hz-kijelzés nélkül.
+- Jól olvasható magyar/angol felület, hangnévvel és oktávval, a fő kijelzőn Hz-ben megadott mért érték nélkül.
 - A legmagasabb húr az 1., a legmélyebb a 6/7. vagy 4/5.
 - Nem használ AP Tuner-kódot, védjegygrafikát vagy másolt felületi elemeket.
 
@@ -96,8 +96,9 @@ húrreferenciához mér, nem a legközelebbi kromatikus hanghoz. A mért hang/ok
 és célhúr külön látszik. A program nem tudja, melyik fizikai húrt akartad
 hangolni; egy téves oktáv másik érvényes húrreferenciával is egyezhet.
 
-A 0 cent a profil és az A4-kalibráció függvénye; utóbbihoz jelenleg nincs
-nyilvános vezérlő. A jelszintküszöb és a becslés megbízhatósági küszöbe külön
+A 0 cent a profiltól és az A4-referenciától függ. A **Hang → A4 referencia**
+mezőben 430–450 Hz között, 0,1 Hz-es lépésekben állítható. Az alapérték
+440 Hz. A jelszintküszöb és a becslés megbízhatósági küszöbe külön
 feltétel. Rövid bizonytalanságot legfeljebb 220 ms tartás hidal át;
 túlvezérléskor eltűnik a mért hang, és friss, tiszta mérési ablak után tér vissza.
 

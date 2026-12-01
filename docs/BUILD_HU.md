@@ -70,7 +70,9 @@ A workflow az aktuális csomagolási parancsok forrása:
 5. A mért hang oktávszámát és a célhúrt külön olvasd. A cél a legközelebbi
    referenciahang, nem a fizikai húr biztos azonosítása.
 6. A Beállítások a nyelvet, témát és fix felületméretet kezeli; a Hang ablak
-   a bemeneti csatornát és jelszintküszöböket. Hz-értékek nem jelennek meg a GUI-n.
+   a bemeneti csatornát, a jelszintküszöböket és az **A4 referenciát** (430–450 Hz,
+   0,1 Hz-es lépések, alapérték 440 Hz). A fő kijelző a mért hangot hangnévvel
+   és centeltéréssel jelzi.
 
 A már elvégzett hardveres próbákat és korlátaikat a
 [tesztjegyzőkönyv](HARDWARE_TEST_RESULTS_HU.md) rögzíti.

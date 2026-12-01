@@ -3,7 +3,7 @@
 A 2026-11-30-i ismételt audit megállapításai és javításai a [fejlesztési naplóban](DEVELOPMENT_LOG_HU.md#2026-11-30--ismételt-audit-és-javítások-az-100-előtt) szerepelnek.
 
 
-## Aktuális állapot a #33 PR után
+## A korábbi auditjavítások állapota
 
 A1–A6 javítása a `main` ágon van, regressziós tesztjeik sikeresek. A #34 PR
 eszközfüggetlen PCM-formátum- és csatornaelrendezés-lefedést ad; Windows,
