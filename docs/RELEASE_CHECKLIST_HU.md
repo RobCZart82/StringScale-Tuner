@@ -29,6 +29,8 @@ Az alábbi alpha-lista a korábbi kiadási folyamatot írja le.
 
 ## A stabil kiadásjelölt hardveres próbáinak rögzítése
 
+A [147-es kiadásjelölt](RC_147_ACCEPTANCE_HU.md) telepítői és kitölthető próbái külön elfogadási lapon szerepelnek.
+
 Robert visszajelzése szerint az 1.0.0-rc.1 113-as build telepítője és alkalmazása működött Windows x64-en és macOS Apple Siliconon. A próba hatóköre a [hardveres naplóban](HARDWARE_TEST_RESULTS_HU.md#2026-11-23--100-rc1-113-as-build) olvasható.
 
 A két telepítő ugyanabból a sikeres Desktop preview futásból származzon.
@@ -48,6 +50,8 @@ Minden próbát jelölj sikeresnek, sikertelennek vagy el nem végzettnek.
 A kimaradt próbákat és a hibák ismétlési lépéseit is jegyezd fel.
 A jelölt eredményeit az [alpha korábbi eredményeitől](HARDWARE_TEST_RESULTS_HU.md)
 külön rögzítsd.
+
+## A korábbi alpha ellenőrzőlistája
 
 Tervezett első próbaverzió: 0.2.0-alpha.1, Windows x64 és macOS Apple Silicon.
 Az alpha elnevezés nem igazolja a hardveres tesztek sikerét. Ez a lista nem

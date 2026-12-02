@@ -27,6 +27,8 @@ for the upcoming release. The alpha checklist below records the earlier release 
 
 ## Record hardware acceptance for the stable candidate
 
+The status and packages for [RC build 147](RC_147_ACCEPTANCE_HU.md) are recorded on a dedicated test sheet.
+
 Robert confirmed that the installer and application worked on Windows x64 and macOS Apple Silicon for 1.0.0-rc.1 build 113. See the [hardware test record](HARDWARE_TEST_RESULTS_HU.md#2026-11-23--100-rc1-113-as-build) for the result and its scope.
 
 Use the two installers from the same successful Desktop preview run. Record
@@ -45,6 +47,8 @@ Set pass criteria for accuracy and settling time before collecting measurements.
 Mark each result Pass, Fail or Not tested, and record omissions and failures
 with reproduction steps. Keep the candidate results separate from the
 [historical alpha feedback](HARDWARE_TEST_RESULTS_HU.md).
+
+## Historical alpha checklist
 
 Target preview: 0.2.0-alpha.1, Windows x64 and macOS arm64. These are release gates,
 not a claim that the current commit has passed CI or hardware validation.

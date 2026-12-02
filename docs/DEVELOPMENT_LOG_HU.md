@@ -1,5 +1,11 @@
 # Fejlesztési és javítási napló
 
+## 2026-12-01 – a 147-es jelölt elfogadási lapja
+
+A [kézi elfogadási lap](RC_147_ACCEPTANCE_HU.md) ugyanahhoz a forráscommithoz
+köti a két telepítőt, a manifest-ellenőrzést és a csomagleltárakat. A táblázat
+a jelöltön még rögzítendő próbákhoz ad helyet.
+
 ## 2026-12-01 – A4-referencia dokumentálása
 
 A magyar és angol README, a magyar buildútmutató, a telepített rövid
