@@ -6,9 +6,9 @@
 - A **Hang → A4 referencia** mező értéke a **Mentés** gombbal alkalmazható és menthető.
 - Range / tartomány: 430–450 Hz · Step / lépésköz: 0.1 Hz / 0,1 Hz · Default / alapérték: 440 Hz.
 
-The PDF files cover input and level settings. This note provides the A4 control details for current release candidate builds.
+Both PDFs include an illustrated settings section followed by a dedicated A4 reference page with a worked example and input troubleshooting.
 
-Two 8-page colour PDF manuals in Hungarian and English, updated for the 1.0.0 release candidate. The installed About dialog shows the version and short source revision. The installer filename and manifest carry the CI run number.
+Two 9-page colour PDF manuals in Hungarian and English, updated for the 1.0.0 release candidate. The installed About dialog shows the version and short source revision. The installer filename and manifest carry the CI run number.
 They cover Windows EXE/macOS PKG installation, current ZIP previews, input/channel
 selection, the three displays, standard/Drop D tuning, themes/languages and support.
 

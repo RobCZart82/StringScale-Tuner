@@ -1,5 +1,13 @@
 # Fejlesztési és javítási napló
 
+## 2026-12-02 – bővített magyar és angol PDF-kézikönyv
+
+Mindkét kézikönyv külön oldalon mutatja be az A4-referencia beállítását,
+mentését, a 440 Hz-es alapérték visszaállítását és a 442 Hz-es illesztés
+példáját. A lap segít a célhúr leolvasásában és a bemeneti hibakeresésben.
+A meglévő képernyőképek és telepítési útmutatók megmaradtak, az
+oldalszámozás és a PDF-könyvjelzők frissültek.
+
 ## 2026-12-01 – a 147-es jelölt elfogadási lapja
 
 A [kézi elfogadási lap](RC_147_ACCEPTANCE_HU.md) ugyanahhoz a forráscommithoz
