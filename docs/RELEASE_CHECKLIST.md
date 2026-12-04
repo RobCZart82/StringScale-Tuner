@@ -27,7 +27,7 @@ for the upcoming release. The alpha checklist below records the earlier release 
 
 ## Record hardware acceptance for the stable candidate
 
-The status and packages for [RC build 147](RC_147_ACCEPTANCE_HU.md) are recorded on a dedicated test sheet.
+The status and packages for [RC build 153](RC_153_ACCEPTANCE_HU.md) are recorded on a dedicated test sheet.
 
 Robert confirmed that the installer and application worked on Windows x64 and macOS Apple Silicon for 1.0.0-rc.1 build 113. See the [hardware test record](HARDWARE_TEST_RESULTS_HU.md#2026-11-23--100-rc1-113-as-build) for the result and its scope.
 
