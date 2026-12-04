@@ -1,5 +1,12 @@
 # Fejlesztési és javítási napló
 
+## 2026-12-04 – régi hangjelzés lejárata
+
+A teljes elemzési ablakban maradó erős hang csak akkor újíthatja meg a
+kijelzést, ha a legfrissebb mintákban is kimutatható a becsült periódus.
+A PCM-teszt erős E2 után halk, 1013 Hz-es jelre vált, ellenőrzi a
+220 ms-os tartás lejáratát, majd egy új A2 hang felismerését.
+
 ## 2026-12-02 – bővített magyar és angol PDF-kézikönyv
 
 Mindkét kézikönyv külön oldalon mutatja be az A4-referencia beállítását,

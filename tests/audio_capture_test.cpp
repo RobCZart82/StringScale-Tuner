@@ -210,6 +210,25 @@ public:
         require(pitch > 0 && std::abs(strings::centsBetween(pitch, 440.0)) < 5.0,
                 "out-of-band harmonic hid a measurable A4 fundamental");
 
+        // A much louder old note must not renew the hold after the newest
+        // samples contain only a weaker signal outside the analysis band.
+        capture.resetAnalysis();
+        capture.processBytes(tone(24000, 82.406889, 0.5), 11300);
+        capture.updateMeasurementsAt(11300);
+        require(std::abs(pitch - 82.406889) < 0.5, "old-note regression setup failed");
+        for (int tick = 1; tick <= 4; ++tick) {
+            const int now = 11300 + tick * 65;
+            capture.processBytes(tone(3120, 1013.0, 0.015), now);
+            capture.updateMeasurementsAt(now);
+            if (tick < 4)
+                require(pitch > 0 && capture.lastPitchMs_ == 11300,
+                        "old samples renewed the pitch hold");
+        }
+        require(pitch == 0, "old pitch remained beyond the hold deadline");
+        capture.processBytes(tone(24000, 110.0, 0.1), 11625);
+        capture.updateMeasurementsAt(11625);
+        require(std::abs(pitch - 110.0) < 0.5, "a fresh note did not recover after the hold");
+
         // Verify anti-alias rejection and the passband through the PCM adapter.
         for (int rate : {12000, 22050, 44100, 48000, 96000}) {
             capture.format_.setSampleRate(rate);
