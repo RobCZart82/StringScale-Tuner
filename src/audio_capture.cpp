@@ -7,6 +7,37 @@
 #include <cmath>
 #include <limits>
 
+namespace {
+bool recentSamplesSupportPitch(const std::vector<float>& frame, int sampleRate, double hz) {
+    const double period = sampleRate / hz;
+    const auto lag = static_cast<std::size_t>(period);
+    const auto count = std::max<std::size_t>(sampleRate / 50, 2 * (lag + 1));
+    if (frame.size() < count + lag + 1) return false;
+
+    double recentSum = 0.0, delayedSum = 0.0;
+    double recentSquares = 0.0, delayedSquares = 0.0, products = 0.0;
+    // Confirm the candidate using the newest 20 ms or two periods, whichever
+    // is longer. The full window can still contain a much louder old note.
+    for (std::size_t i = frame.size() - count; i < frame.size(); ++i) {
+        const double recent = frame[i];
+        const double delayed = std::lerp(static_cast<double>(frame[i - lag]),
+                                         static_cast<double>(frame[i - lag - 1]),
+                                         period - lag);
+        recentSum += recent;
+        delayedSum += delayed;
+        recentSquares += recent * recent;
+        delayedSquares += delayed * delayed;
+        products += recent * delayed;
+    }
+    const double recentEnergy = recentSquares - recentSum * recentSum / count;
+    const double delayedEnergy = delayedSquares - delayedSum * delayedSum / count;
+    const double covariance = products - recentSum * delayedSum / count;
+    // Center and normalize so DC and a decaying envelope do not dominate.
+    return recentEnergy > 1e-9 * count && delayedEnergy > 1e-9 * count &&
+           covariance > 0.7 * std::sqrt(recentEnergy * delayedEnergy);
+}
+}
+
 AudioCapture::AudioCapture(QObject* parent)
     : QObject(parent), pitchRing_(kWindowSamples, 0.0f) {
     clock_.start();
@@ -251,7 +282,7 @@ void AudioCapture::updateMeasurementsAt(qint64 nowMs) {
         frame[i] = pitchRing_[(ringWrite_ + i) % pitchRing_.size()];
 
     const auto estimate = detector_.estimate(frame, kAnalysisRate, 25.0, 700.0);
-    if (!estimate.valid) {
+    if (!estimate.valid || !recentSamplesSupportPitch(frame, kAnalysisRate, estimate.hz)) {
         rejectPitch(nowMs);
         return;
     }
