@@ -1,5 +1,7 @@
 # 1.0.0 kiadásjelölt – kézi elfogadási lap
 
+A [153-as kiadásjelölt](RC_153_ACCEPTANCE_HU.md) tartalmazza a #58 javítását. Ez a lap a korábbi 147-es build adatait őrzi.
+
 **Jelölt:** `1.0.0-rc.1`, build 147  
 **Forrás:** [`d18b09f83453bdab7996bafe28eb654f83ab6f5e`](https://github.com/RobCZart82/StringScale-Tuner/commit/d18b09f83453bdab7996bafe28eb654f83ab6f5e)  
 **Automatikus ellenőrzés:** [Desktop preview](https://github.com/RobCZart82/StringScale-Tuner/actions/runs/46720631301) · [Core DSP](https://github.com/RobCZart82/StringScale-Tuner/actions/runs/46720631503)
