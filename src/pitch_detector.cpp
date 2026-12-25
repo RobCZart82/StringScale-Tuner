@@ -179,10 +179,9 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
             return result;
     }
 
-    // CMND normalization skews the quadratic minimum near the upper edge.
-    // Refit the unnormalized difference valley before applying the clamp.
-    if (hz >= maxHz / boundaryRatio && hz <= maxHz * boundaryRatio &&
-        bestLag > 1 && bestLag < maxLag) {
+    // Use CMND to select the period, then fit the raw difference throughout
+    // the range. Switching fits near the ceiling caused a downward pitch step.
+    if (bestLag > 1 && bestLag < maxLag) {
         const double left = difference[bestLag - 1];
         const double middle = difference[bestLag];
         const double right = difference[bestLag + 1];
@@ -190,8 +189,6 @@ PitchEstimate PitchDetector::estimate(const std::vector<float>& data,
         if (curvature > 0) {
             const double offset = std::clamp(0.5 * (left - right) / curvature, -1.0, 1.0);
             hz = sampleRate / (bestLag + offset);
-            // Stabilize exact endpoint tones against the residual fit bias.
-            if (std::abs(std::log2(hz / maxHz)) < 0.5 / 1200.0) hz = maxHz;
         }
     }
 

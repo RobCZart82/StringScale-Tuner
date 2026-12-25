@@ -77,6 +77,16 @@ int main() {
         expect(estimate.valid && std::abs(strings::centsBetween(estimate.hz, endpoint)) < 0.01,
                "Inclusive endpoint tone must be recognized");
     }
+    double previousHz = 0.0;
+    for (int tenth = 6900; tenth < 7000; ++tenth) {
+        const double hz = tenth / 10.0;
+        const auto tone = detector.estimate(signal(hz, 12000), 12000);
+        expect(tone.valid && tone.hz > previousHz && tone.hz < 700.0,
+               "Rising tones below the ceiling must stay distinct and increasing");
+        expect(std::abs(strings::centsBetween(tone.hz, hz)) < 1.0,
+               "Upper-range interpolation error must stay below one cent");
+        previousHz = tone.hz;
+    }
     const auto nearCeiling = detector.estimate(signal(699.0, 12000), 12000, 25, 700);
     expect(nearCeiling.valid && nearCeiling.hz < 700.0 &&
            std::abs(strings::centsBetween(nearCeiling.hz, 699.0)) < 1.0,
