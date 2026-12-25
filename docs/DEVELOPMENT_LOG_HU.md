@@ -1,5 +1,14 @@
 # Fejlesztési és javítási napló
 
+## 2026-12-05 – folyamatos frekvenciamérés a felső határ közelében
+
+A periódus kiválasztása után a detektor a teljes tartományban ugyanazon
+a nyers különbséggörbén pontosítja a becslést. Megszűnt a 696,8 és 696,9 Hz
+közötti visszaugrás. Új automatikus teszt ellenőrzi a növekvő kijelzett
+frekvenciát és az egy cent alatti hibát 690,0–699,9 Hz-es szinuszjeleken.
+A külön lefuttatott 25–700 Hz-es mérésben (12 kHz, 4096 minta, 0,1 Hz-es
+lépések) a legnagyobb abszolút hiba 0,22 cent alatt maradt.
+
 ## 2026-12-04 – régi hangjelzés lejárata
 
 A teljes elemzési ablakban maradó erős hang csak akkor újíthatja meg a
