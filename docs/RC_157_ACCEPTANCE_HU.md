@@ -24,7 +24,7 @@ Windowson ugyanez egy sorban, `python` paranccsal is futtatható.
 
 ## Tiszta telepítés
 
-A két automatikus ellenőrzés sikeres. A kézi próbák eredménye még nyitott.
+A két automatikus ellenőrzés sikeres. Robert visszajelzése szerint a 157-es build telepítője és a hangoló is jól működött Windows x64-en és macOS Apple Siliconon.
 A ZIP kibontása után az EXE vagy PKG telepítőt indítsd. A csomagoknak nincs
 kiadói aláírásuk. Jegyezd fel a rendszer figyelmeztetéseit.
 A [korábbi példány eltávolítása](INSTALLERS_HU.md) után megmaradhatnak a beállítások.
@@ -49,7 +49,7 @@ előtt jegyezd fel a centeltérés és a beállási idő elfogadási határait.
 
 | Próba | Windows x64 | macOS arm64 | Mit érdemes feljegyezni? |
 | --- | --- | --- | --- |
-| Telepítés és első indítás | Nyitott | Nyitott | Telepítő eredménye, Névjegy verziója és forrásazonosítója |
+| Telepítés és első indítás | Sikeres | Sikeres | A tiszta profilról és a Névjegy adatairól nincs külön visszajelzés |
 | Standard E húronként | Nyitott | Nyitott | E2, A2, D3, G3, B3, E4. Halk és erős pengetés, téves oktáv, mutatóingadozás |
 | Drop D és gyors húrváltás | Nyitott | Nyitott | D2 felismerése, némítás után az új húr követése |
 | Nyelv, újraindítás, kézikönyvek | Nyitott | Nyitott | Magyar és angol felület, beállítások megőrzése, mindkét PDF megnyitása |
@@ -72,11 +72,11 @@ A kézi próbánál csak ténylegesen mért értékeket adj meg.
 | Windows | — | — | — | — |
 | macOS | — | — | — | — |
 
-**Windows összesítés** – nyitott
+**Windows összesítés** – a telepítő és a hangoló működése megerősítve.
 
-**macOS összesítés** – nyitott
+**macOS összesítés** – a telepítő és a hangoló működése megerősítve.
 
-A [hardveres naplóba](HARDWARE_TEST_RESULTS_HU.md) a 157-es build azonosítójával kerüljenek az eredmények.
+A [hardveres napló](HARDWARE_TEST_RESULTS_HU.md) tartalmazza a visszajelzést. A nyitott sorokhoz nem érkezett külön eredmény.
 
 A fejlesztői csomag runtime-leltárát a
 [függőségi és forrásmellékletek](THIRD_PARTY_NOTICES.md) útmutatója szerint

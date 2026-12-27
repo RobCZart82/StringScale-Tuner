@@ -29,7 +29,7 @@ Az alábbi alpha-lista a korábbi kiadási folyamatot írja le.
 
 ## A stabil kiadásjelölt hardveres próbáinak rögzítése
 
-A [157-es kiadásjelölt](RC_157_ACCEPTANCE_HU.md) telepítői és kitölthető próbái külön elfogadási lapon szerepelnek.
+Robert visszajelzése szerint a 157-es build telepítője és a hangoló is jól működött Windows x64-en és macOS Apple Siliconon. A [tesztlapon](RC_157_ACCEPTANCE_HU.md) találhatók a csomagok és a nyitott próbák.
 
 Robert visszajelzése szerint az 1.0.0-rc.1 113-as build telepítője és alkalmazása működött Windows x64-en és macOS Apple Siliconon. A próba hatóköre a [hardveres naplóban](HARDWARE_TEST_RESULTS_HU.md#2026-11-23--100-rc1-113-as-build) olvasható.
 
