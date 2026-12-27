@@ -1,5 +1,9 @@
 # Fejlesztési és javítási napló
 
+## 2026-12-05 – a 157-es build tesztelésének előkészítése
+
+Elkészült a [kétplatformos tesztjegyzőkönyv](RC_157_ACCEPTANCE_HU.md) a #60 utáni telepítőkhöz. A kézi eredmények rögzítése még hátravan.
+
 ## 2026-12-05 – folyamatos frekvenciamérés a felső határ közelében
 
 A periódus kiválasztása után a detektor a teljes tartományban ugyanazon

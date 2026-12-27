@@ -1,5 +1,7 @@
 # 1.0.0 kiadásjelölt – kézi elfogadási lap
 
+A [157-es build tesztlapja](RC_157_ACCEPTANCE_HU.md) tartalmazza az aktuális próbákat. Ez a lap a 153-as buildhez tartozik.
+
 **Jelölt:** `1.0.0-rc.1`, build 153  
 **Forrás:** [`ec3d657732d00bbcb950ef389b27d02c09a407dc`](https://github.com/RobCZart82/StringScale-Tuner/commit/ec3d657732d00bbcb950ef389b27d02c09a407dc)  
 **Automatikus ellenőrzés:** [Desktop preview](https://github.com/RobCZart82/StringScale-Tuner/actions/runs/47338798713) · [Core DSP](https://github.com/RobCZart82/StringScale-Tuner/actions/runs/47338798668)
@@ -39,7 +41,7 @@ előtt jegyezd fel a centeltérés és a beállási idő elfogadási határait.
 | Eltávolítás az adott platformon | Nyitott | Nyitott | Az alkalmazás eltávolítása és a megmaradt beállítások |
 
 A [korábbi kétplatformos visszajelzések](HARDWARE_TEST_RESULTS_HU.md)
-között van olyan próba, amelynél nincs megadva a buildszám. A 153-es
+között van olyan próba, amelynél nincs megadva a buildszám. A 153-as
 jelölt eredményeit ehhez a futáshoz kötve rögzítsd.
 
 A fejlesztői csomag runtime-leltárát a
