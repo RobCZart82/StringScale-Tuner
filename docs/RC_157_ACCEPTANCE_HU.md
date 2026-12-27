@@ -27,6 +27,40 @@ Windowson ugyanez egy sorban, `python` paranccsal is futtatható.
 A két automatikus ellenőrzés sikeres. A kézi próbák eredménye még nyitott.
 A ZIP kibontása után az EXE vagy PKG telepítőt indítsd. A csomagoknak nincs
 kiadói aláírásuk. Jegyezd fel a rendszer figyelmeztetéseit.
+A [korábbi példány eltávolítása](INSTALLERS_HU.md) után megmaradhatnak a beállítások.
+Új helyi felhasználóval üres profilt próbálhatsz ki a saját beállításaid törlése nélkül.
+Az alpháról frissítést külön próbában végezd.
+
+| Környezet | Windows x64 | macOS Apple Silicon |
+| --- | --- | --- |
+| Dátum és rendszerverzió | — | — |
+| Névjegy szerinti verzió és build | — | — |
+| Interfész, bemenet és csatorna | — | — |
+| Gitár, hangszedő, hangolás | — | — |
+| A4 és összehasonlító hangoló | — | — |
+| Elfogadható eltérés és beállási idő | — | — |
+
+## Kézi jegyzőkönyv
+
+Próbánként rögzítsd a dátumot, az OS verzióját, az interfészt, az aktív
+csatornát, a hangszert vagy referenciajelet és a buildszámot. Eredményként
+írd be, hogy sikeres, sikertelen vagy nem alkalmazható. A hangolási próbák
+előtt jegyezd fel a centeltérés és a beállási idő elfogadási határait.
+
+| Próba | Windows x64 | macOS arm64 | Mit érdemes feljegyezni? |
+| --- | --- | --- | --- |
+| Telepítés és első indítás | Nyitott | Nyitott | Telepítő eredménye, Névjegy verziója és forrásazonosítója |
+| Standard E húronként | Nyitott | Nyitott | E2, A2, D3, G3, B3, E4. Halk és erős pengetés, téves oktáv, mutatóingadozás |
+| Drop D és gyors húrváltás | Nyitott | Nyitott | D2 felismerése, némítás után az új húr követése |
+| Nyelv, újraindítás, kézikönyvek | Nyitott | Nyitott | Magyar és angol felület, beállítások megőrzése, mindkét PDF megnyitása |
+| Frissítés a nyilvános alpháról | Nyitott | Nyitott | Profil, nyelv és bemeneti beállítások megmaradása |
+| Hirdetett hangolási profilok, benne B0 és B1 | Nyitott | Nyitott | Referencia, centeltérés, stabil kijelzésig eltelt idő |
+| Interfész kihúzása és visszadugása | Nyitott | Nyitott | Régi kijelzés törlése, aktív eszköz és csatorna visszaállása |
+| Korábbi hang kijelzésének lejárata (#58) | Nyitott | Nyitott | Pengess meg egy húrt, majd némítsd el. Figyeld meg a kijelzés törlését és a következő hang felismerését. |
+| Gyenge és túlvezérelt bemenet | Nyitott | Nyitott | Jelszintjelzés, a hangmagasság-kijelzés törlése és helyreállása |
+| Mikrofonengedély megtagadása és visszaadása | Nyitott | Nyitott | Állapotjelzés és a helyreállítás menete |
+| Eltávolítás az adott platformon | Nyitott | Nyitott | Az alkalmazás eltávolítása és a megmaradt beállítások |
+
 ## Eltérések és összesítés
 
 Ha nincs megfelelő hangszer vagy referenciajel, jelöld a próbát kihagyottnak.
