@@ -1,5 +1,7 @@
 # Hardveres visszajelzések
 
+A [157-es build kézi próbái](RC_157_ACCEPTANCE_HU.md) még nyitottak.
+
 Forrás: Robert saját, ebben a fejlesztési beszélgetésben közölt próbái.
 Ezek felhasználói teszteredmények, nem laboratóriumi pontosságmérés.
 
