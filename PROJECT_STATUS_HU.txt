@@ -5,7 +5,7 @@ Forrás: 4932abdd12c11545d92dd12ba3ab7b02e087cfca.
 https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1
 
 A 157-es build (47aa8ef) automatikus ellenőrzései sikeresek.
-A Windows x64 és macOS arm64 kézi próbáinak eredménye még nyitott.
+Robert visszajelzése szerint a 157-es build telepítője és a hangoló is jól működött Windows x64-en és macOS Apple Siliconon.
 Telepítők és tesztjegyzőkönyv: docs/RC_157_ACCEPTANCE_HU.md
 
 A main alapértelmezett buildje 1.0.0-rc.1. A 113-as RC build telepítője

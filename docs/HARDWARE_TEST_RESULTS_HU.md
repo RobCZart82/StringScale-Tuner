@@ -1,6 +1,12 @@
 # Hardveres visszajelzések
 
-A [157-es build kézi próbái](RC_157_ACCEPTANCE_HU.md) még nyitottak.
+## 1.0.0-rc.1 – 157-es build
+
+Robert visszajelzése szerint a 157-es build telepítője és a hangoló is jól működött Windows x64-en és macOS Apple Siliconon.
+A [jegyzőkönyvben](RC_157_ACCEPTANCE_HU.md) a telepítés és az indítás sikeres.
+Az operációs rendszerek pontos verziójáról, a hangkártyákról és a mérési eredményekről nem érkezett külön adat.
+
+## A korábbi próbák forrása
 
 Forrás: Robert saját, ebben a fejlesztési beszélgetésben közölt próbái.
 Ezek felhasználói teszteredmények, nem laboratóriumi pontosságmérés.

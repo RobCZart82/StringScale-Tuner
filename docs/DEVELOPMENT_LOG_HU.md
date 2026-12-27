@@ -2,7 +2,7 @@
 
 ## 2026-12-05 – a 157-es build tesztelésének előkészítése
 
-Elkészült a [kétplatformos tesztjegyzőkönyv](RC_157_ACCEPTANCE_HU.md) a #60 utáni telepítőkhöz. A kézi eredmények rögzítése még hátravan.
+Elkészült a [kétplatformos tesztjegyzőkönyv](RC_157_ACCEPTANCE_HU.md) a #60 utáni telepítőkhöz. Robert visszajelzése szerint a 157-es build telepítője és a hangoló is jól működött Windows x64-en és macOS Apple Siliconon.
 
 ## 2026-12-05 – folyamatos frekvenciamérés a felső határ közelében
 
