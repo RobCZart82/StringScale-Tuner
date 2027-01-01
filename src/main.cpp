@@ -12,6 +12,8 @@
 #include <QMouseEvent>
 #include <QKeyEvent>
 #include <QIcon>
+#include <QPainter>
+#include <QStyleHints>
 #include <QLabel>
 #include <QPushButton>
 #include <QStyleOptionComboBox>
@@ -31,16 +33,36 @@
 #include <QDir>
 #include <QPixmap>
 
+static QIcon applicationIcon(Qt::ColorScheme scheme) {
+    const auto path = scheme == Qt::ColorScheme::Dark
+        ? QStringLiteral(":/icons/app-icon-cream.svg")
+        : QStringLiteral(":/icons/app-icon.svg");
+    QSvgRenderer renderer(path);
+    QIcon icon;
+    if (!renderer.isValid()) return icon;
+    for (int size : {16, 20, 24, 32, 40, 48, 64, 128, 256, 512, 1024}) {
+        QPixmap pixmap(size, size);
+        pixmap.fill(Qt::transparent);
+        QPainter painter(&pixmap);
+        painter.setRenderHint(QPainter::Antialiasing);
+        renderer.render(&painter);
+        painter.end();
+        icon.addPixmap(pixmap);
+    }
+    return icon;
+}
+
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
     QCoreApplication::setApplicationName("StringScale Tuner");
     QCoreApplication::setOrganizationName("RobCZart");
     QCoreApplication::setApplicationVersion(strings::build::version);
     app.setStyle("Fusion");
-    QIcon appIcon;
-    for(int size : {16,32,48,64,128,256,512,1024})
-        appIcon.addFile(QString(":/icons/app-icon-%1.png").arg(size),QSize(size,size));
-    app.setWindowIcon(appIcon);
+    const auto updateIcon = [](Qt::ColorScheme scheme) {
+        QApplication::setWindowIcon(applicationIcon(scheme));
+    };
+    updateIcon(app.styleHints()->colorScheme());
+    QObject::connect(app.styleHints(), &QStyleHints::colorSchemeChanged, &app, updateIcon);
     const int previewArg = app.arguments().indexOf("--render-preview");
     const bool preview = previewArg >= 0;
     QTemporaryDir testSettings;
@@ -78,6 +100,17 @@ int main(int argc, char* argv[]) {
         const QString folder = app.arguments().at(previewArg + 1);
         if (!QDir().mkpath(folder)) return 3;
         const auto require=[](bool ok,const char* message){if(!ok)qCritical()<<message;return ok;};
+        for (auto scheme : {Qt::ColorScheme::Light, Qt::ColorScheme::Dark}) {
+            const auto image = applicationIcon(scheme).pixmap(128, 128).toImage();
+            const auto expected = scheme == Qt::ColorScheme::Dark ? QColor("#F8F1DC") : QColor("#102448");
+            if (!require(!image.isNull() && image.pixelColor(0, 0).alpha() == 0,
+                         "Missing application icon or opaque background")) return 31;
+            int matches = 0;
+            for (int y = 0; y < image.height(); ++y)
+                for (int x = 0; x < image.width(); ++x)
+                    if (image.pixelColor(x, y) == expected) ++matches;
+            if (!require(matches > 100, "Wrong application icon colour")) return 32;
+        }
         // Reconnection policy without opening a microphone or needing hardware.
         QComboBox devices;
         const QByteArray preferred("ssl2"), fallback("built-in"), replacement("ucg102");
