@@ -94,6 +94,9 @@ jobs:
         id: installer
         shell: pwsh
         run: python scripts/build_installer.py --stage stage --archive "${{ steps.package.outputs.archive_path }}" --build-info build/build-info.json --platform ${{ matrix.platform }} --output dist
+      - name: Check missing or outdated Visual C++ runtime handling
+        if: runner.os == 'Windows'
+        run: python scripts/test_windows_prerequisite.py
       - name: Install and test Windows setup, then uninstall
         if: runner.os == 'Windows'
         shell: pwsh
