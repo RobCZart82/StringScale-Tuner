@@ -1,5 +1,9 @@
 # Az 1.0.0 stabil kiadás előtti audit
 
+## Kiadás előtti állapot
+
+A tiszta build verziója 1.0.0. A [157-es tesztlap](RC_157_ACCEPTANCE_HU.md) mindkét platformon sikeres telepítést és működést rögzít. A 157-es build után az alkalmazáskódban az ikonkezelés változott. A részletes hardveres próbák, a függőségek végleges ellenőrzése és a címkézett csomagok hitelesítése még nyitott. Az alábbi korábbi audit történeti adatokat tartalmaz.
+
 A 2026-11-30-i ismételt audit megállapításai és javításai a [fejlesztési naplóban](DEVELOPMENT_LOG_HU.md#2026-11-30--ismételt-audit-és-javítások-az-100-előtt) szerepelnek.
 
 
@@ -88,9 +92,7 @@ A történeti alpha-naplókat és a már kiadott taget meg kell őrizni.
 
 ## Függőségek karbantartása
 
-A mellékelt FFmpeg-alapverzió 7.1. A 2026-11-08-i ellenőrzés szerint az upstream
-a 7.1-es ág legújabb karbantartási kiadásaként a 7.1.5-öt, legújabb stabil
-főverzióként a 9.0.2-t sorolja fel. Az 1.0.0 előtt a köztes biztonsági
+A mellékelt FFmpeg-alapverzió 7.1. Az 1.0.0 előtt a köztes biztonsági
 javításokat a pontosan csomagolt konfigurációval és a Qt támogatott FFmpeg-
 buildjével kell összevetni, majd dönteni kell a Qt/FFmpeg frissítésről.
 Frissítés esetén új bináris-, forrás-, hash- és licencellenőrzés szükséges.

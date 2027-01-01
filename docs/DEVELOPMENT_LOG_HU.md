@@ -1,5 +1,9 @@
 # Fejlesztési és javítási napló
 
+## Az 1.0.0 publikálásának előkészítése
+
+A tiszta fordítás verziója 1.0.0, a preview jelölés hamis. Külön teszt ellenőrzi az alapértéket. Elkészült a kétnyelvű kiadási tervezet. A címkézés előtt a [kiadási ellenőrzőlista](RELEASE_CHECKLIST_HU.md) nyitott pontjait kell áttekinteni.
+
 ## Az alkalmazásikon kontrasztjának javítása
 
 A macOS sötét hátterén a mélykék embléma alig látszott. A Finder, a Windows

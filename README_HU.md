@@ -1,6 +1,6 @@
 # StringScale Tuner
 
-**Publikált letöltés:** `v0.2.0-alpha.1` · **A `main` alapértelmezett buildje:** `1.0.0-rc.1`.
+**Publikált letöltés:** `v0.2.0-alpha.1` · **A `main` alapértelmezett buildje:** `1.0.0`.
 
 [English](README.md) | Magyar
 
@@ -114,4 +114,4 @@ Nincs garancia; a sikeres próbák nem igazolnak általános mérési pontosság
 
 [Kiadási ellenőrzőlista](docs/RELEASE_CHECKLIST_HU.md) · [Hardveres tesztlap](docs/TEST_CHECKLIST_HU.md)
 
-Kiadási csatorna: a `STRINGS_PRERELEASE` alapértéke `rc.1` (a jelenlegi forrásból `1.0.0-rc.1` készül). Stabil buildhez üres érték kell (`-DSTRINGS_PRERELEASE=`); a verzió és a preview jelölés együtt képződik. A numerikus verziót a CMake project VERSION határozza meg.
+Tiszta fordításkor a `STRINGS_PRERELEASE` üres, a verzió `1.0.0`. Korábbi RC-hez használt buildmappában add meg a `-DSTRINGS_PRERELEASE=` kapcsolót. [Az 1.0.0 kiadási jegyzetének tervezete](docs/RELEASE_NOTES_HU.md).

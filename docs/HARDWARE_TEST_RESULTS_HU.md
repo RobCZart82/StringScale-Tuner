@@ -1,5 +1,9 @@
 # Hardveres visszajelzések
 
+## Ikoncsere utáni visszajelzés
+
+A 164-es build linkjeinek elküldése után Robert megerősítette a működést és az ikon megjelenését. A pontos buildszámot és a rendszert külön nem adta meg. Ez a visszajelzés nem zárja le a 157-es tesztlap további próbáit.
+
 ## 1.0.0-rc.1 – 157-es build
 
 Robert visszajelzése szerint a 157-es build telepítője és a hangoló is jól működött Windows x64-en és macOS Apple Siliconon.

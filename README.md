@@ -1,6 +1,6 @@
 # StringScale Tuner
 
-**Published download:** `v0.2.0-alpha.1` · **Default source build on `main`:** `1.0.0-rc.1`.
+**Published download:** `v0.2.0-alpha.1` · **Default source build on `main`:** `1.0.0`.
 
 English | [Magyar](README_HU.md)
 
@@ -131,4 +131,4 @@ hardware trials do not establish performance on all instruments or interfaces.
 
 Release preparation: [checklist](docs/RELEASE_CHECKLIST.md) · [hardware test sheet](docs/TEST_CHECKLIST_HU.md).
 
-Build channel: `STRINGS_PRERELEASE` defaults to `rc.1` (the current source builds `1.0.0-rc.1`). For a stable build, set it to an empty string (`-DSTRINGS_PRERELEASE=`); version and preview metadata are derived together. The numeric version remains defined by CMake project VERSION.
+Fresh builds use version `1.0.0` with an empty `STRINGS_PRERELEASE`. When reusing an RC build directory, pass `-DSTRINGS_PRERELEASE=` to clear the cached suffix. [Draft 1.0.0 release notes](docs/RELEASE_NOTES.md).
