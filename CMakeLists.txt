@@ -127,16 +127,13 @@ if(STRINGS_BUILD_GUI)
         set_tests_properties(gui_preview PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 30)
     endif()
     install(TARGETS StringScaleTuner BUNDLE DESTINATION . RUNTIME DESTINATION bin)
-    if(WIN32)
-        include(InstallRequiredSystemLibraries)
-    endif()
     if(WIN32 OR APPLE)
         set(strings_deploy_options)
         if(WIN32 AND Qt6_VERSION VERSION_GREATER_EQUAL 6.7)
             # The tuner draws with Qt Widgets and does not use video or OpenGL.
             # Keep the optional Mesa and Direct3D compiler redistributables out.
-            set(strings_deploy_options DEPLOY_TOOL_OPTIONS
-                --no-opengl-sw --no-system-d3d-compiler --no-compiler-runtime)
+            set(strings_deploy_options NO_COMPILER_RUNTIME DEPLOY_TOOL_OPTIONS
+                --no-opengl-sw --no-system-d3d-compiler)
         endif()
         qt_generate_deploy_app_script(
             TARGET StringScaleTuner
