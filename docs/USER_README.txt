@@ -3,6 +3,9 @@ MAGYAR / ENGLISH
 
 MAGYAR
 
+Windows x64 előfeltétel: Microsoft Visual C++ v14 Redistributable (x64).
+Ha szükséges, telepítsd a https://aka.ms/vc14/vc_redist.x64.exe címről, majd indítsd újra a hangoló telepítőjét.
+
 Ingyenes, önálló gitár- és basszushangoló Windows x64 és macOS Apple Silicon
 rendszerekhez. A magyar és angol, képes PDF-kézikönyvet a manuals mappában találod. A verzió és a rövid forrásazonosító a Névjegyben látható. A CI futásszáma a telepítő fájlnevében és a csomag manifestjében szerepel.
 
@@ -37,6 +40,9 @@ bekapcsolva. Felügyelt gép tiltásánál kérd a rendszergazda segítségét.
 
 
 ENGLISH
+
+Windows requires Microsoft Visual C++ v14 Redistributable (x64).
+If needed, install it from https://aka.ms/vc14/vc_redist.x64.exe and rerun setup.
 
 Free standalone guitar and bass tuner for Windows x64 and macOS Apple Silicon.
 Illustrated Hungarian and English PDF user manuals are in the manuals folder. See About for the version and short source revision. The installer filename and package manifest carry the CI run number.

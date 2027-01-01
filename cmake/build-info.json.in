@@ -3,6 +3,7 @@
   "version": "@STRINGS_VERSION@",
   "revision": "@STRINGS_REVISION@",
   "qt_version": "@Qt6_VERSION@",
+  "compiler_version": "@CMAKE_CXX_COMPILER_VERSION@",
   "system": "@CMAKE_SYSTEM_NAME@",
   "preview": @STRINGS_PREVIEW@
 }

@@ -1,5 +1,10 @@
 # Native test installers
 
+The new Windows installer and developer ZIP require the
+[Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+If setup detects an outdated or missing runtime, install the Microsoft package
+and run setup again. macOS does not need this prerequisite.
+
 Desktop preview builds Windows x64 EXE and macOS arm64 PKG artifacts alongside
 developer ZIPs. These are test artifacts; no workflow publishes a GitHub Release.
 
@@ -32,8 +37,8 @@ for choosing a deployment target with a different Qt SDK.
 
 ## Installing the unsigned preview
 
-Download the EXE or PKG from the [official release](https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1).
-This alpha has no publisher certificate. The following steps apply to an
+Download the EXE or PKG from the [official release](https://github.com/RobCZart82/StringScale-Tuner/releases).
+The installers have no publisher certificate. The following steps apply to an
 unrecognized-publisher warning for the file you intended to download.
 
 ### Windows 10 / Windows 11

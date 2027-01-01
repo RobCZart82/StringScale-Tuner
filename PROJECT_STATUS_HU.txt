@@ -1,5 +1,7 @@
 StringScale Tuner – az 1.0.0 előkészítése
 
+A nyilvános alpha Windows-fájljait visszavontuk. A 169-es build a régi függőségeket tartalmazza. Az új csomagok natív hangbemenetét még külön ellenőrizni kell.
+
 A 0.2.0-alpha.1 kiadás megjelent 2026-11-07-én, build 84.
 Forrás: 4932abdd12c11545d92dd12ba3ab7b02e087cfca.
 https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1

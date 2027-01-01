@@ -1,4 +1,9 @@
-# Natív próbatelepitők
+# Natív próbatelepítők
+
+Az új Windows x64 telepítőhöz és a fejlesztői ZIP-hez szükséges a
+[Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+Ha a telepítő hiányzó vagy régi verziót jelez, telepítsd a Microsoft csomagját,
+majd indítsd újra a hangoló telepítőjét. A macOS-változathoz ez nem szükséges.
 
 A Desktop preview workflow a ZIP mellett Windows x64 EXE és macOS Apple Silicon
 PKG telepítőt is készít. Ezek tesztelői artifactok, nem automatikus GitHub Release-ek.
@@ -79,8 +84,8 @@ már csak a fenti felhasználói anyagok kerülnek bele.
 
 ## Az aláíratlan próbaverzió telepítése
 
-Az EXE vagy PKG fájlt a [hivatalos kiadásból](https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1)
-töltsd le. Ez az alpha nem rendelkezik kiadói tanúsítvánnyal. Az alábbi
+Az EXE vagy PKG fájlt a [hivatalos kiadásból](https://github.com/RobCZart82/StringScale-Tuner/releases)
+töltsd le. A telepítők nem rendelkeznek kiadói tanúsítvánnyal. Az alábbi
 lépések a szándékosan letöltött fájl ismeretlen kiadójára vonatkozó
 figyelmeztetésnél használhatók.
 

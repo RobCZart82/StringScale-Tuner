@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the checked source archives and Qt notices for the public preview."""
+"""Prepare the checked source archives and Qt notices for the release."""
 import argparse
 import json
 from pathlib import Path
@@ -56,7 +56,7 @@ def main():
     parser.add_argument('source_directory', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--refresh-notices', action='store_true',
-                        help='regenerate the checked-in Qt and FFmpeg notices from the pinned sources')
+                        help='regenerate the checked-in Qt notices from the pinned sources')
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     licences = root / 'resources' / 'licenses'
@@ -69,12 +69,8 @@ def main():
             raise ValueError(f'Source archive SHA256 mismatch: {path.name}')
         archives.append(path)
 
-    ffmpeg = next(path for path in archives if path.name == 'FFmpeg-n7.1.tar.gz')
-    with tarfile.open(ffmpeg) as archive:
-        ffmpeg_notice = archive.extractfile('FFmpeg-n7.1/LICENSE.md').read()
     generated_notices = {
         'QT-THIRD-PARTY-NOTICES.txt': qt_notices(archives).encode('utf-8'),
-        'FFmpeg-LICENSE.md': ffmpeg_notice,
     }
     for name, contents in generated_notices.items():
         notice = licences / name

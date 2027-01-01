@@ -9,6 +9,7 @@ import stat
 from package_preview import digest
 from package_paths import relative_path, validate_inventory_links
 import zipfile
+from runtime_licence_audit import verify_runtime
 
 
 
@@ -29,7 +30,7 @@ def verify(archive, expected_info, platform):
             if not name.startswith(root) and not name.startswith('__MACOSX/'):
                 raise ValueError(f'Unexpected archive root: {name}')
         info = json.loads(payload.read(root + 'build-info.json'))
-        for key in ('application', 'version', 'revision', 'qt_version', 'system', 'preview'):
+        for key in ('application', 'version', 'revision', 'qt_version', 'compiler_version', 'system', 'preview'):
             if info[key] != expected_info[key]:
                 raise ValueError(f'Build metadata mismatch: {key}')
         if info['platform'] != platform or info['revision'].endswith('-dirty'):
@@ -65,10 +66,11 @@ def verify(archive, expected_info, platform):
         for entry in entries:
             if not entry.is_dir() and entry.filename.startswith(root) and entry.filename not in allowed:
                 raise ValueError(f'File missing from inventory: {entry.filename}')
+        verify_runtime(inventory, platform, info['qt_version'])
         required = ['licenses/LGPL-3.0-only.txt', 'licenses/GPL-3.0-only.txt',
-                    'licenses/LGPL-2.1-FFmpeg.txt', 'licenses/SOURCES.json',
+                    'licenses/SOURCES.json',
                     'licenses/QT-THIRD-PARTY-NOTICES.txt', 'licenses/RUNTIME_SOURCES.json',
-                    'licenses/RUNTIME_LIBRARY_REPLACEMENT.md', 'licenses/FFmpeg-LICENSE.md',
+                    'licenses/RUNTIME_LIBRARY_REPLACEMENT.md', 'licenses/README.txt',
                     'runtime-licence-audit.json', 'LICENSE', 'START-HERE-HU.md', 'TEST-RESULTS-HU.md',
                     'THIRD_PARTY_NOTICES.md', 'HARDWARE-TESTS-HU.md', 'RELEASE-NOTES-HU.md',
                     'manuals/StringScale-Tuner-User-Manual-HU.pdf',

@@ -1,5 +1,10 @@
 # Desktop preview
 
+The new Windows installer and developer ZIP require the
+[Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+If setup detects an outdated or missing runtime, install the Microsoft package
+and run setup again. macOS does not need this prerequisite.
+
 In GitHub Actions, open a successful **Desktop preview** run and download the
 artifact matching Windows x64 or macOS arm64. GitHub sign-in may be required.
 The developer artifact contains a versioned ZIP; extract both archive layers.

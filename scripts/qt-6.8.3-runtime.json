@@ -1,0 +1,43 @@
+{
+  "macos-arm64": {
+    "StringScaleTuner.app/Contents/Frameworks/QtCore.framework/Versions/A/QtCore": "a72fcdfecbff1cf3f94c25087e173a5adad7188896b87be8b2cc8c4dd3551f2a",
+    "StringScaleTuner.app/Contents/Frameworks/QtDBus.framework/Versions/A/QtDBus": "ee070dd3333377a708bdaa747359ddb8c5cef782179e90573680bd4694d2035d",
+    "StringScaleTuner.app/Contents/Frameworks/QtGui.framework/Versions/A/QtGui": "758f2e9af00281baec1b5a2ffea1782e58d779360b7a102918e0a37549b79664",
+    "StringScaleTuner.app/Contents/Frameworks/QtMultimedia.framework/Versions/A/QtMultimedia": "44312f7fa1bee780e68174d322c221365a359f25beacb28e4856fe54eae2c829",
+    "StringScaleTuner.app/Contents/Frameworks/QtNetwork.framework/Versions/A/QtNetwork": "5fcc5883d0ffe46dcecf578bb55619a13af00cb35ed37af2bdc047e5e6020bce",
+    "StringScaleTuner.app/Contents/Frameworks/QtSvg.framework/Versions/A/QtSvg": "882db8d270f3f9e5d1018eb9818ded0bbae8c234e6d2b1c9ec81da08cc253870",
+    "StringScaleTuner.app/Contents/Frameworks/QtWidgets.framework/Versions/A/QtWidgets": "9185133e3978c6842dc69664a38f4abdb439e49d0884a7ecdf817147e8e0bf96",
+    "StringScaleTuner.app/Contents/PlugIns/iconengines/libqsvgicon.dylib": "aa05f9cc9b14f455001d15046e28f5aed7f1c3d2b8f770c7970b1c22ba060110",
+    "StringScaleTuner.app/Contents/PlugIns/imageformats/libqgif.dylib": "0f1623a3029a4e667670030dddf602dddb4e5644fb0de5e673ac79bf07768b83",
+    "StringScaleTuner.app/Contents/PlugIns/imageformats/libqico.dylib": "98e2dbf2745e12e122b8b60288603267a7ac3723d26e801c4725730f165dbd98",
+    "StringScaleTuner.app/Contents/PlugIns/imageformats/libqjpeg.dylib": "6daf2783ddca5b205fe6b9d4c2ead136722a6cd23aadea70cd77f84623f1d3a7",
+    "StringScaleTuner.app/Contents/PlugIns/imageformats/libqsvg.dylib": "30f026386cead0cb91bffd39492a26d95ac859d76fa8009add7411d880651a3a",
+    "StringScaleTuner.app/Contents/PlugIns/multimedia/libdarwinmediaplugin.dylib": "22f5c5270fcd2b5d17647911cd564ef7af46c3ac655d70ada25da269c289b0be",
+    "StringScaleTuner.app/Contents/PlugIns/networkinformation/libqscnetworkreachability.dylib": "6b3cca41d978fbd315cbe7ed595df6dfabcaf40f21ecf58f759bc74ca8cdad5d",
+    "StringScaleTuner.app/Contents/PlugIns/platforms/libqcocoa.dylib": "2c8412154bfe2e8c92164890a4a3ecae8e6ffbe43bdc4688cd8cf09e4ffba9dd",
+    "StringScaleTuner.app/Contents/PlugIns/styles/libqmacstyle.dylib": "5aeac83ad649db2a39f1579ed9bf7c0b7f18e5caae3ce2a555d0107ec2bd6e99",
+    "StringScaleTuner.app/Contents/PlugIns/tls/libqcertonlybackend.dylib": "4835e0fb1c73341a99263e7d9049b08d9a0b4da7102348e3e8f458c9708c5f4d",
+    "StringScaleTuner.app/Contents/PlugIns/tls/libqopensslbackend.dylib": "a5d93b1e5e6417fc7fb9039aea47152356ce6897c8ce670044bbdb22e00e6681",
+    "StringScaleTuner.app/Contents/PlugIns/tls/libqsecuretransportbackend.dylib": "d1f76268ad9e338429874e729aae8d84355a2f1fdb31bf1ff4d0b5b705aa4843"
+  },
+  "windows-x64": {
+    "bin/Qt6Core.dll": "0cc62e841959fb8f6d366ea116c6f6bbc273e30f0ef90d8aa2e4adeb81fd63f8",
+    "bin/Qt6Gui.dll": "ca9f20d9b59d5bc321a87005b926b853ebcd6a2394823e14d3c8b5fc5702fa8c",
+    "bin/Qt6Multimedia.dll": "94802f20522ff2d64004265b579a7228e7377cdf38144a5d55275e5083341a15",
+    "bin/Qt6Network.dll": "2c2f65c70989646f06d668883c031f06fac3f8de1f459278c94cc50dfe89988d",
+    "bin/Qt6Svg.dll": "efaf94c5c757a430ec5b89fc209089b14171b5cce945db961c32264f1cc99f80",
+    "bin/Qt6Widgets.dll": "d34ef78b3d3b5506ee8279ce6efbfc263d773b74860af76e66b0715346897a3a",
+    "plugins/generic/qtuiotouchplugin.dll": "8e123c011d13ddf884d33f6fba50182d6525a3a7504b7eac0788ef45ab2f2cb1",
+    "plugins/iconengines/qsvgicon.dll": "6418cb7f188af89fc6876059692d3940377a80bbdb55d70ab907406b46f671d0",
+    "plugins/imageformats/qgif.dll": "0ee32e5b48bf1404532842862045c523e0c915f223e34ea900c709e7c72b0b1e",
+    "plugins/imageformats/qico.dll": "30b344703bccbf4bf70809cb9b6ce0075b74bdc765d18e539339190b095bb552",
+    "plugins/imageformats/qjpeg.dll": "1c3f3996b18b9a6d3f2690ef333843c9195bec2a4eb08f6e68a3b3bc7f097c32",
+    "plugins/imageformats/qsvg.dll": "d901931d7f5da8b408f9fcfcfe9e53a4d2247b5fa391fd67ac22a9e9f13c1636",
+    "plugins/multimedia/windowsmediaplugin.dll": "a0d8985e9fdaaaceb58040b092813f091c6ec6646f17f14f7ca67dd0454221f8",
+    "plugins/networkinformation/qnetworklistmanager.dll": "9950a4a34df745df88b84bb605982999332f27217cba5802c2c30df5197db247",
+    "plugins/platforms/qwindows.dll": "12577a7c4f2230bbea53f279573d7e3d1a08d631197855481e1e1580f61bb877",
+    "plugins/styles/qmodernwindowsstyle.dll": "33f30e3ed3159b607cac9fb13c478f3e1059b63b39201194ee5f67d239180f01",
+    "plugins/tls/qcertonlybackend.dll": "063f369b7975c97fb989eda88f7a78896e7c6d5de2b73cccf30aefa92b608aff",
+    "plugins/tls/qschannelbackend.dll": "c58ab3c5873d3d5187ff1e6703662810f555ebe60c532e025250c47bbac2e50c"
+  }
+}

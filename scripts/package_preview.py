@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from runtime_licence_audit import create_audit
+from runtime_licence_audit import create_audit, prepare_native_runtime, verify_runtime
 from package_paths import validate_inventory_links
 
 
@@ -37,6 +37,7 @@ def main():
                   else stage / "StringScaleTuner.app/Contents/MacOS/StringScaleTuner")
     if not executable.is_file():
         raise FileNotFoundError(executable)
+    prepare_native_runtime(stage, args.platform)
     # Deployment rewrites load paths and adds Qt libraries after linking, which
     # invalidates the linker's provisional signature. Seal the final bundle
     # before inventory/archive generation; do not claim Developer ID trust.
@@ -54,7 +55,8 @@ def main():
         shutil.copy2(root / source, stage / target)
     shutil.copytree(root / "docs/manuals", stage / "manuals", dirs_exist_ok=True)
     shutil.copytree(root / "resources/licenses", stage / "licenses", dirs_exist_ok=True)
-    create_audit(stage, stage / "runtime-licence-audit.json")
+    report = create_audit(stage, stage / "runtime-licence-audit.json")
+    verify_runtime(report["binaries"], args.platform, info["qt_version"])
     run = os.environ.get("GITHUB_RUN_NUMBER", "local")
     if not run.isdigit() and run != "local":
         raise ValueError("Invalid build number")

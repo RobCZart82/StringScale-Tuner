@@ -1,5 +1,9 @@
 # Fejlesztési és javítási napló
 
+## Natív hangbemenet és Windows-előfeltétel
+
+A 169-es build után a terjesztett csomagokból kivettük az FFmpeg bővítményt és könyvtárait, illetve a Microsoft DLL-eket. Az új telepítő a Microsoft külön x64 csomagját ellenőrzi. A Qt-fájlok ellenőrzőösszegét a 169-es buildből megtartott állományokkal vetjük össze. A nyilvános alpha Windows-telepítőjét és két mellékletét visszavontuk.
+
 ## Az 1.0.0 kézikönyveinek ellenőrzése
 
 Mindkét kilencoldalas PDF fejezetszámait és a régi oldalszámokat javítottuk. A hibajelentéshez a Névjegy verziója és forrásazonosítója, valamint a fájlnévben szereplő buildszám használható.

@@ -5,6 +5,8 @@ Pushing a `v*` tag runs Core DSP tests and Desktop preview against the tagged so
 Next target **1.0.0 stable**. Use the [stable acceptance plan](RELEASE_1_0_AUDIT.md)
 for the upcoming release. The alpha checklist below records the earlier release process.
 
+Test Windows with and without the x64 runtime. Verify the native audio plugins on real inputs. Bundle the four Qt archives listed in `resources/licenses/RUNTIME_SOURCES.json`.
+
 ## Publish the stable 1.0.0 release
 
 1. Verify the empty `STRINGS_PRERELEASE` default and `preview: false` metadata.
@@ -91,15 +93,15 @@ milestones. Detailed historical checkmarks: [Hungarian checklist](RELEASE_CHECKL
    source-availability work. Track the remaining items in
    [Third-party notices](THIRD_PARTY_NOTICES.md). Prepare the verified source
    archives and licence materials alongside the installer attachments. Download
-   the five archives listed in `resources/licenses/RUNTIME_SOURCES.json` into
+   the four Qt archives listed in `resources/licenses/RUNTIME_SOURCES.json` into
    a single directory and prepare the source bundle.
 
    ```sh
    python3 scripts/prepare_release_sources.py /path/to/source-archives \
-     /path/to/StringScaleTuner-Qt-6.8.3-FFmpeg-7.1-sources.zip
+     /path/to/StringScaleTuner-Qt-6.8.3-sources.zip
    ```
 
-   Confirm that the new Windows package passed the redistributable check,
+   Confirm that the new Windows package excludes Microsoft DLLs and FFmpeg,
    the actual payload versions match the source bundle, and the modified
    library instructions work on the supported platforms.
 5. Once the gates above are satisfied, prepare a GitHub pre-release for the

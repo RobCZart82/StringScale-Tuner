@@ -1,5 +1,10 @@
 # Asztali próbaverzió
 
+Az új Windows x64 telepítőhöz és a fejlesztői ZIP-hez szükséges a
+[Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+Ha a telepítő hiányzó vagy régi verziót jelez, telepítsd a Microsoft csomagját,
+majd indítsd újra a hangoló telepítőjét. A macOS-változathoz ez nem szükséges.
+
 Az Actions **Desktop preview** munkafolyamata a teljes Qt alkalmazást fordítja
 Windows x64 és macOS Apple Silicon (arm64) célra, majd a Qt futásidejű
 függőségeivel együtt csomagolja. A meglévő Core DSP tests változatlanul fut.

@@ -71,6 +71,35 @@ qt_root = env.get('QT_ROOT_DIR', '')
 if qt_root:
     env['PATH'] = os.pathsep.join(p for p in env.get('PATH', '').split(os.pathsep)
                                   if not p.lower().startswith(qt_root.lower()))
+env.pop('QT_MEDIA_BACKEND', None)
+subprocess.run([str(executable.resolve()), '--check-native-audio'],
+               env=env, check=True, timeout=30)
 subprocess.run([str(executable.resolve()), '--render-preview', str(args.preview_out.resolve())],
                env=env, check=True, timeout=45)
 print('Installed payload and isolated application preview passed')
+
+# Exercise dynamic library replacement in a private copy. Use the same
+# toolchain's ABI-compatible QtSvg library, never alter the installed files.
+if qt_root:
+    import shutil
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='stringscale-replacement-') as temp:
+        copy = Path(temp) / 'test'
+        shutil.copytree(args.root / 'StringScaleTuner.app' if mac else args.root,
+                        copy, symlinks=True)
+        if mac:
+            source = Path(qt_root) / 'lib/QtSvg.framework/Versions/A/QtSvg'
+            target = copy / 'Contents/Frameworks/QtSvg.framework/Versions/A/QtSvg'
+            test_executable = copy / 'Contents/MacOS/StringScaleTuner'
+        else:
+            source = Path(qt_root) / 'bin/Qt6Svg.dll'
+            target = copy / 'bin/Qt6Svg.dll'
+            test_executable = copy / 'bin/StringScaleTuner.exe'
+        target.unlink()
+        shutil.copy2(source, target)
+        if mac:
+            subprocess.run(['codesign', '--force', '--deep', '--sign', '-', str(copy)], check=True)
+            subprocess.run(['codesign', '--verify', '--deep', '--strict', str(copy)], check=True)
+        subprocess.run([str(test_executable), '--render-preview', str(Path(temp) / 'preview')],
+                       env=env, check=True, timeout=45)
+        print('Private copy launched after Qt SVG library replacement')

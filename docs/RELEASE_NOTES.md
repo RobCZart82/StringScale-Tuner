@@ -2,6 +2,11 @@
 
 [Magyar](RELEASE_NOTES_HU.md)
 
+The new Windows installer and developer ZIP require the
+[Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+If setup detects an outdated or missing runtime, install the Microsoft package
+and run setup again. macOS does not need this prerequisite.
+
 Standalone guitar and bass tuner. Choose the EXE for Windows x64 or
 the PKG for Apple Silicon Macs. Neither installer is publisher-signed.
 The macOS package is not notarized. Allow microphone access on first use.
