@@ -1,5 +1,11 @@
 # Az 1.0.0 stabil kiadás előtti audit
 
+## Az 1.0.0 mérései a d003514 forrásállapoton
+
+A tiszta macOS-fordításon Qt 6.11.2 mellett hat CTest és 14 Python-teszt sikerült. A három grafikus felület nélküli teszt AddressSanitizer és UndefinedBehaviorSanitizer mellett is lefutott. A CI Qt 6.8.3-at használ a csomagoláshoz.
+
+A helyi mérés nyolc profil 46 húrcélját vizsgálta 12 kHz-en, 4096 mintával. A 430, 440 és 450 Hz-es A4 értékeket −40, −25, 0, +25 és +40 cent eltéréssel, szinuszos, felharmonikus és lecsengő felharmonikus jellel próbáltuk. Mind a 2070 becslés a várt húrt választotta. A legnagyobb abszolút hiba kerekítve 0,558 cent. A detektor számítási idejének mediánja 1,74 ms, 95. percentilise 2,67 ms volt a tesztgépen. A bemenet pufferelése és a kijelzés késése ebben nem szerepel.
+
 ## Kiadás előtti állapot
 
 A tiszta build verziója 1.0.0. A [157-es tesztlap](RC_157_ACCEPTANCE_HU.md) mindkét platformon sikeres telepítést és működést rögzít. A 157-es build után az alkalmazáskódban az ikonkezelés változott. A részletes hardveres próbák, a függőségek végleges ellenőrzése és a címkézett csomagok hitelesítése még nyitott. Az alábbi korábbi audit történeti adatokat tartalmaz.

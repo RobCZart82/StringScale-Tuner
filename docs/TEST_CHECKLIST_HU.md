@@ -6,7 +6,8 @@ A fájlt lemásolhatod és szövegszerkesztővel kitöltheted, majd visszaküldh
 ## A kipróbált csomag
 
 - Csomag fájlneve:
-- Verzió és Build a Névjegyből:
+- Verzió és forrásazonosító a Névjegyből:
+- Buildszám a fájlnévből:
 - Pontos revision a build-info.json fájlból:
 - Windows/macOS verzió és processzor:
 - Hangkártya/mikrofon, bemenet és csatorna:

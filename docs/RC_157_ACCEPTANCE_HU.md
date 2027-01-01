@@ -34,7 +34,7 @@ Az alpháról frissítést külön próbában végezd.
 | Környezet | Windows x64 | macOS Apple Silicon |
 | --- | --- | --- |
 | Dátum és rendszerverzió | — | — |
-| Névjegy szerinti verzió és build | — | — |
+| Verzió és forrásazonosító a Névjegyből, buildszám a fájlnévből | — | — |
 | Interfész, bemenet és csatorna | — | — |
 | Gitár, hangszedő, hangolás | — | — |
 | A4 és összehasonlító hangoló | — | — |

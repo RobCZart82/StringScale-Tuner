@@ -1,6 +1,6 @@
 # User manuals
 
-**A4 reference / A4 referencia (1.0 release candidate)**
+**A4 reference / A4 referencia (1.0.0)**
 
 - Open **Audio → A4 reference** and use **Save** to apply and store the setting.
 - A **Hang → A4 referencia** mező értéke a **Mentés** gombbal alkalmazható és menthető.

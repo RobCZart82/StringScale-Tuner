@@ -9,7 +9,7 @@ No local Qt SDK or compiler is needed. Separate installer artifacts contain EXE/
 
 The `.zip.sha256` checks the inner versioned ZIP, not GitHub's outer artifact ZIP.
 Use `Get-FileHash <file.zip> -Algorithm SHA256` on Windows or
-`shasum -a 256 <file.zip>` on macOS. Record the About version/build and the
+`shasum -a 256 <file.zip>` on macOS. Record the version and revision shown in About and the
 build-info.json revision with any feedback. TEST-RESULTS-HU.md is a fill-in test
 sheet, not evidence of a successful test. Synthetic previews use no live input.
 
