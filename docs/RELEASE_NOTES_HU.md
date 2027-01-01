@@ -1,7 +1,25 @@
-# StringScale Tuner 0.2.0-alpha.1 – kiadási jegyzet
+# StringScale Tuner 1.0.0 – kiadási tervezet
+
+[English](RELEASE_NOTES.md)
+
+Önálló gitár- és basszushangoló. Windows x64-en az EXE, Apple Silicon
+alapú Macen a PKG telepítőt válaszd. A telepítők kiadói aláírás nélkül
+készülnek, a macOS-csomag nincs notarizálva. Indításkor engedélyezd
+a mikrofon használatát. [Telepítési útmutató](INSTALLERS_HU.md).
+
+- A Hang menüben az A4 referencia 430 és 450 Hz között, 0,1 Hz-enként állítható.
+- A hangoló a legutóbbi mintákon is ellenőrzi a kijelzett hangot, és a felső mérési határ közelében egyenletesebben követi a hangmagasságot.
+- A világos és sötét felületeken is kontrasztos ikon mellé magyar és angol PDF-kézikönyv jár.
+
+Egyszerre egy húrt pengess. A csomag önálló alkalmazást tartalmaz.
+VST3, AU, Linux, Intel Mac és natív Windows ARM64 kiadás nincs benne.
+
+---
+
+## StringScale Tuner 0.2.0-alpha.1 – kiadási jegyzet
 
 Megjelent 2026-11-07-én. [Kiadás és letöltés](https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1).
-A következő tervezett kiadás 1.0.0 stabil.
+
 
 Ingyenes, önálló gitár- és basszushangoló Windows x64 és macOS Apple Silicon
 rendszerekre. A felület felül jelszintmérőt, középen ±50 centes analóg mutatót,

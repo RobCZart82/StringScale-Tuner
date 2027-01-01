@@ -1,5 +1,9 @@
 # Stable 1.0.0 readiness review
 
+## Pre-publication status
+
+Fresh builds use version 1.0.0. The [build 157 record](RC_157_ACCEPTANCE_HU.md) confirms installation and basic operation on both platforms. Application changes since that build concern icon handling. Detailed hardware checks, final dependency review and verification of tagged packages remain open. The earlier audit below is historical.
+
 See the [development log](DEVELOPMENT_LOG_HU.md#2026-11-30--ismételt-audit-és-javítások-az-100-előtt) for the November 30 follow-up findings and fixes.
 
 
@@ -33,9 +37,7 @@ version to 1.0.0 when the candidate is ready and the checks below have passed.
 
 ## Dependency maintenance finding
 
-The shipped FFmpeg baseline is 7.1. As checked on 2026-11-08, upstream lists
-7.1.5 as the latest 7.1 maintenance release and 9.0.2 as the latest stable
-major release. Review the intervening security fixes against the exact shipped
+The shipped FFmpeg baseline is 7.1. Review the intervening security fixes against the exact shipped
 configuration and Qt's supported FFmpeg build before 1.0.0; decide whether to
 update the Qt/FFmpeg runtime. If updated, regenerate and verify matching
 binaries, source bundle, hashes and notices. This is a maintenance review, not

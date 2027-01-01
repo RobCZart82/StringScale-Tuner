@@ -8,9 +8,9 @@ Az alábbi alpha-lista a korábbi kiadási folyamatot írja le.
 
 ## A stabil 1.0.0 közzététele
 
-1. Zárd le a hardveres elfogadást, és commitold az üres `STRINGS_PRERELEASE`
-   alapértéket. Címkézd a commitot `v1.0.0` néven, töltsd fel a címkét, és várd
-   meg mindkét címkézett workflow zöld eredményét.
+1. Ellenőrizd az üres `STRINGS_PRERELEASE` alapértéket és a `preview: false` jelölést.
+   Zárd le a hardveres próbákat és a függőségek ellenőrzését. A jóváhagyott commitot
+   címkézd `v1.0.0` néven, majd várd meg mindkét címkézett futás sikerét.
 2. Azonos címkézett Desktop preview futásból töltsd le a Windows és macOS
    telepítőket, a két SHA256 fájlt és a két JSON-manifestet.
 3. Ellenőrizd a hat fájlt a címke commitjával és a futás számával.

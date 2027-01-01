@@ -7,8 +7,9 @@ for the upcoming release. The alpha checklist below records the earlier release 
 
 ## Publish the stable 1.0.0 release
 
-1. Complete hardware acceptance and commit an empty `STRINGS_PRERELEASE` default.
-   Push `v1.0.0` at that commit and wait for both tagged workflows to pass.
+1. Verify the empty `STRINGS_PRERELEASE` default and `preview: false` metadata.
+   Complete hardware acceptance and dependency review. Tag the approved commit
+   as `v1.0.0` and wait for both tagged workflows to pass.
 2. Download the Windows and macOS installer artifacts from the same tagged Desktop
    preview run. Extract their installers, SHA256 files, and JSON manifests together.
 3. Verify the six files against the tag commit and Desktop preview run number.
