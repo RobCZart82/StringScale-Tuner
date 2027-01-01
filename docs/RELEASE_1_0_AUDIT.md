@@ -1,5 +1,11 @@
 # Stable 1.0.0 readiness review
 
+## Stable metadata and detector checks at d003514
+
+The clean macOS build used Qt 6.11.2 and passed six CTest checks and 14 Python tests. Three headless checks also passed under AddressSanitizer and UndefinedBehaviorSanitizer. CI uses Qt 6.8.3 for packaging.
+
+A local detector sweep used 4,096 samples at 12 kHz for all 46 string targets across eight presets. It combined A4 at 430, 440 and 450 Hz with offsets of −40, −25, 0, +25 and +40 cents and three signals (sine, harmonics and decaying harmonics). All 2,070 estimates selected the expected string. The maximum absolute error was 0.558 cent rounded. Median detector time was 1.74 ms and the 95th percentile was 2.67 ms on the test machine. This excludes capture buffering and display latency.
+
 ## Pre-publication status
 
 Fresh builds use version 1.0.0. The [build 157 record](RC_157_ACCEPTANCE_HU.md) confirms installation and basic operation on both platforms. Application changes since that build concern icon handling. Detailed hardware checks, final dependency review and verification of tagged packages remain open. The earlier audit below is historical.

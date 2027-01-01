@@ -1,5 +1,9 @@
 # Fejlesztési és javítási napló
 
+## Az 1.0.0 kézikönyveinek ellenőrzése
+
+Mindkét kilencoldalas PDF fejezetszámait és a régi oldalszámokat javítottuk. A hibajelentéshez a Névjegy verziója és forrásazonosítója, valamint a fájlnévben szereplő buildszám használható.
+
 ## Az 1.0.0 publikálásának előkészítése
 
 A tiszta fordítás verziója 1.0.0, a preview jelölés hamis. Külön teszt ellenőrzi az alapértéket. Elkészült a kétnyelvű kiadási tervezet. A címkézés előtt a [kiadási ellenőrzőlista](RELEASE_CHECKLIST_HU.md) nyitott pontjait kell áttekinteni.
