@@ -92,15 +92,7 @@ if(STRINGS_BUILD_GUI)
     qt_add_resources(StringScaleTuner application_icon
         PREFIX "/icons"
         BASE "resources/icons"
-        FILES
-            resources/icons/app-icon-16.png
-            resources/icons/app-icon-32.png
-            resources/icons/app-icon-48.png
-            resources/icons/app-icon-64.png
-            resources/icons/app-icon-128.png
-            resources/icons/app-icon-256.png
-            resources/icons/app-icon-512.png
-            resources/icons/app-icon-1024.png
+        FILES resources/icons/app-icon.svg resources/icons/app-icon-cream.svg
     )
     if(APPLE)
         set(app_icon "${CMAKE_CURRENT_SOURCE_DIR}/resources/icons/StringScaleTuner.icns")

@@ -1,5 +1,12 @@
 # Fejlesztési és javítási napló
 
+## Hangvilla Eredeti V2 alkalmazásikon
+
+A futó alkalmazás a rendszer világos témájához mélykék, sötét témájához
+vajszínű SVG-ikont használ. A macOS alkalmazáscsomag, a Windows EXE és
+a Windows-telepítő alapikonja a csomag eredeti mélykék változata.
+Az előnézeti teszt mindkét változat színét és átlátszó sarkát ellenőrzi.
+
 ## 2026-12-05 – a 157-es build tesztelésének előkészítése
 
 Elkészült a [kétplatformos tesztjegyzőkönyv](RC_157_ACCEPTANCE_HU.md) a #60 utáni telepítőkhöz. Robert visszajelzése szerint a 157-es build telepítője és a hangoló is jól működött Windows x64-en és macOS Apple Siliconon.

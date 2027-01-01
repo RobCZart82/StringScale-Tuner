@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate committed PNG/ICO/ICNS assets from the vector master on macOS.
+"""Regenerate optional ICO/ICNS replacements from the two vector masters on macOS.
 Requires a Qt SDK, Apple command-line tools, and Pillow. Not needed to build app.
 """
 import argparse
@@ -21,15 +21,18 @@ with tempfile.TemporaryDirectory(prefix='stringscale-icon-') as temp:
                     '-F'+str(frameworks),'-framework','QtCore','-framework','QtGui','-framework','QtSvg',
                     '-Wl,-rpath,'+str(frameworks)],check=True)
     sizes=[16,20,24,32,40,48,64,128,256,512,1024]
-    for size in sizes:
-        subprocess.run([str(renderer),str(icons/'app-icon.svg'),str(icons/f'app-icon-{size}.png'),str(size)],check=True)
-    images=[Image.open(icons/f'app-icon-{size}.png') for size in sizes if size<=256]
-    Image.open(icons/'app-icon-1024.png').save(icons/'StringScaleTuner.ico',format='ICO',
-        sizes=[(size,size) for size in sizes if size<=256],append_images=images)
-    iconset=temp/'StringScaleTuner.iconset';iconset.mkdir()
-    for size in [16,32,128,256,512]:
-        for factor in [1,2]:
-            suffix='@2x' if factor==2 else ''
-            Image.open(icons/f'app-icon-{size*factor}.png').save(iconset/f'icon_{size}x{size}{suffix}.png')
-    subprocess.run(['iconutil','-c','icns','-o',str(icons/'StringScaleTuner.icns'),str(iconset)],check=True)
-print('Generated 16-1024px PNGs, multi-size ICO, and ICNS')
+    for suffix in ('', '-cream'):
+        master = icons / f'app-icon{suffix}.svg'
+        name = f'StringScaleTuner{suffix}'
+        for size in sizes:
+            subprocess.run([str(renderer), str(master), str(temp / f'{size}.png'), str(size)], check=True)
+        images = [Image.open(temp / f'{size}.png') for size in sizes if size <= 256]
+        Image.open(temp / '1024.png').save(icons / f'{name}.ico', format='ICO',
+            sizes=[(size,size) for size in sizes if size <= 256], append_images=images)
+        iconset = temp / f'{name}.iconset'
+        iconset.mkdir()
+        for size in [16, 32, 128, 256, 512]:
+            for factor in [1, 2]:
+                scale = '@2x' if factor == 2 else ''
+                (iconset / f'icon_{size}x{size}{scale}.png').write_bytes((temp / f'{size*factor}.png').read_bytes())
+        subprocess.run(['iconutil','-c','icns','-o',str(icons / f'{name}.icns'),str(iconset)],check=True)
