@@ -67,6 +67,7 @@ if(STRINGS_BUILD_GUI)
     qt_standard_project_setup()
     qt_add_executable(StringScaleTuner
         MACOSX_BUNDLE
+        src/icon_painter.hpp
         src/main.cpp
         src/ui_language.hpp src/ui_language.cpp
         src/ui_scale.hpp src/ui_scale.cpp

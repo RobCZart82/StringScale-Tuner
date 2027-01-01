@@ -6,7 +6,7 @@
 #include <QtCore/QFile>
 #include <QtGui/QImage>
 #include <QtGui/QPainter>
-#include <QtSvg/QSvgRenderer>
+#include "../src/icon_painter.hpp"
 
 int main(int argc, char** argv) {
     QCoreApplication app(argc, argv);
@@ -20,7 +20,8 @@ int main(int argc, char** argv) {
     if(!renderer.isValid()) return 4;
     QImage image(size,size,QImage::Format_ARGB32_Premultiplied);
     image.fill(Qt::transparent);
-    QPainter painter(&image);painter.setRenderHint(QPainter::Antialiasing);
-    renderer.render(&painter);painter.end();
+    QPainter painter(&image);
+    paintAppIcon(painter, renderer, size, true);
+    painter.end();
     return image.save(QString::fromLocal8Bit(argv[2]))?0:5;
 }
