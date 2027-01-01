@@ -1,21 +1,22 @@
 # Application icon
 
-The Hangvilla Eredeti V2 artwork has a transparent background. Both SVGs
-come from the original artwork package, alongside the matching native icons.
+The two original Hangvilla Eredeti V2 SVGs have transparent backgrounds.
+The shared painter in `src/icon_painter.hpp` draws a rounded contrasting
+tile behind the artwork so it stays visible regardless of the desktop
+wallpaper or shell background.
 
-| Background | Qt vector | Windows | macOS |
-| --- | --- | --- | --- |
-| Light | app-icon.svg | StringScaleTuner.ico | StringScaleTuner.icns |
-| Dark | app-icon-cream.svg | StringScaleTuner-cream.ico | StringScaleTuner-cream.icns |
+| Surface | Artwork | Tile |
+| --- | --- | --- |
+| Finder, Windows Explorer, installer and shortcuts | Cream | Navy |
+| Qt application, dark system theme | Cream | Navy |
+| Qt application, light or unknown system theme | Navy | Cream |
 
-Qt renders the navy or cream vector at launch and when the system colour
-scheme changes. Unknown schemes use navy. The in-app theme is independent.
-The Windows executable, shortcuts, installer and macOS bundle use the fixed
-navy artwork. Finder, Explorer and other system surfaces may display this
-fixed icon even while the application is running.
+Qt follows system theme changes independently of the in-app theme.
+The native files are `StringScaleTuner.icns` and `StringScaleTuner.ico`.
+The original transparent cream native files with the `-cream` suffix
+are reference assets only.
 
-The native files are the supplied originals. To regenerate replacements after
-editing the SVGs, run the following on macOS with Pillow, Qt and the Apple
+Regenerate both native files on macOS with Pillow, Qt and the Apple
 command-line tools installed. The normal build requires no icon generation.
 
     python3 scripts/generate_app_icons.py --qt-root /path/to/Qt/6.8.3/macos

@@ -12,7 +12,7 @@
 #include <QMouseEvent>
 #include <QKeyEvent>
 #include <QIcon>
-#include <QPainter>
+#include "icon_painter.hpp"
 #include <QStyleHints>
 #include <QLabel>
 #include <QPushButton>
@@ -44,8 +44,7 @@ static QIcon applicationIcon(Qt::ColorScheme scheme) {
         QPixmap pixmap(size, size);
         pixmap.fill(Qt::transparent);
         QPainter painter(&pixmap);
-        painter.setRenderHint(QPainter::Antialiasing);
-        renderer.render(&painter);
+        paintAppIcon(painter, renderer, size, scheme == Qt::ColorScheme::Dark);
         painter.end();
         icon.addPixmap(pixmap);
     }
@@ -105,6 +104,9 @@ int main(int argc, char* argv[]) {
             const auto expected = scheme == Qt::ColorScheme::Dark ? QColor("#F8F1DC") : QColor("#102448");
             if (!require(!image.isNull() && image.pixelColor(0, 0).alpha() == 0,
                          "Missing application icon or opaque background")) return 31;
+            const auto background = scheme == Qt::ColorScheme::Dark ? QColor("#102448") : QColor("#F8F1DC");
+            if (!require(image.pixelColor(image.width() / 2, 1) == background,
+                         "Missing contrasting icon background")) return 33;
             int matches = 0;
             for (int y = 0; y < image.height(); ++y)
                 for (int x = 0; x < image.width(); ++x)

@@ -1,5 +1,12 @@
 # Fejlesztési és javítási napló
 
+## Az alkalmazásikon kontrasztjának javítása
+
+A macOS sötét hátterén a mélykék embléma alig látszott. A Finder, a Windows
+Intéző és a Windows-telepítő ikonja ezért vajszínű emblémát kapott mélykék
+alapon. A futó alkalmazás világos rendszertémán a fordított színpárt használja.
+Az előnézeti teszt mindkét változat hátterét is ellenőrzi.
+
 ## Hangvilla Eredeti V2 alkalmazásikon
 
 A futó alkalmazás a rendszer világos témájához mélykék, sötét témájához
