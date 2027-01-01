@@ -71,6 +71,9 @@ qt_root = env.get('QT_ROOT_DIR', '')
 if qt_root:
     env['PATH'] = os.pathsep.join(p for p in env.get('PATH', '').split(os.pathsep)
                                   if not p.lower().startswith(qt_root.lower()))
+env.pop('QT_MEDIA_BACKEND', None)
+subprocess.run([str(executable.resolve()), '--check-native-audio'],
+               env=env, check=True, timeout=30)
 subprocess.run([str(executable.resolve()), '--render-preview', str(args.preview_out.resolve())],
                env=env, check=True, timeout=45)
 print('Installed payload and isolated application preview passed')

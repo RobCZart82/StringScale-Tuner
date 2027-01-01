@@ -8,9 +8,12 @@ English | [Magyar](README_HU.md)
 
 **Original, independent, open-source guitar and bass tuner.**
 
-Status: **public alpha preview**. Download the Windows x64 EXE or macOS Apple
-Silicon PKG from the [v0.2.0-alpha.1 release](https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1).
-The release includes dependency notices and the Qt/FFmpeg source bundle.
+The [public alpha](https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1) retains the Apple Silicon installer and source bundle. The old Windows installer has been withdrawn.
+
+The new Windows installer and developer ZIP require the
+[Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+If setup detects an outdated or missing runtime, install the Microsoft package
+and run setup again. macOS does not need this prerequisite.
 
 Robert reports that both the installer and app work on Windows 10 (Intel) and
 macOS Tahoe (M1). Installation requires the approval steps associated with

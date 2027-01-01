@@ -12,6 +12,8 @@
 #include <QMouseEvent>
 #include <QKeyEvent>
 #include <QIcon>
+#include <QMediaDevices>
+#include <QPluginLoader>
 #include "icon_painter.hpp"
 #include <QStyleHints>
 #include <QLabel>
@@ -56,6 +58,23 @@ int main(int argc, char* argv[]) {
     QCoreApplication::setApplicationName("StringScale Tuner");
     QCoreApplication::setOrganizationName("RobCZart");
     QCoreApplication::setApplicationVersion(strings::build::version);
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+    if (app.arguments().contains("--check-native-audio")) {
+        // Probe the installed plugin and input enumeration without opening a microphone.
+#ifdef Q_OS_WIN
+        const auto relative = QStringLiteral("/../plugins/multimedia/windowsmediaplugin.dll");
+#else
+        const auto relative = QStringLiteral("/../PlugIns/multimedia/libdarwinmediaplugin.dylib");
+#endif
+        QPluginLoader plugin(QCoreApplication::applicationDirPath() + relative);
+        if (!plugin.instance()) {
+            qCritical() << plugin.errorString();
+            return 34;
+        }
+        qInfo() << "Audio input count:" << QMediaDevices::audioInputs().size();
+        return 0;
+    }
+#endif
     app.setStyle("Fusion");
     const auto updateIcon = [](Qt::ColorScheme scheme) {
         QApplication::setWindowIcon(applicationIcon(scheme));

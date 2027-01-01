@@ -1,5 +1,7 @@
 # Az 1.0.0 stabil kiadás előtti audit
 
+A 169-es build után az FFmpeg és a Microsoft futtatókönyvtárak kikerültek a csomagból. Az új natív hangbemenetet és a Windows előfeltételét külön kell tesztelni.
+
 ## Az 1.0.0 mérései a d003514 forrásállapoton
 
 A tiszta macOS-fordításon Qt 6.11.2 mellett hat CTest és 14 Python-teszt sikerült. A három grafikus felület nélküli teszt AddressSanitizer és UndefinedBehaviorSanitizer mellett is lefutott. A CI Qt 6.8.3-at használ a csomagoláshoz.
@@ -98,7 +100,7 @@ A történeti alpha-naplókat és a már kiadott taget meg kell őrizni.
 
 ## Függőségek karbantartása
 
-A mellékelt FFmpeg-alapverzió 7.1. Az 1.0.0 előtt a köztes biztonsági
+Korábbi megállapítás a 169-es buildig. Az FFmpeg-alapverzió 7.1 volt. Az 1.0.0 előtt a köztes biztonsági
 javításokat a pontosan csomagolt konfigurációval és a Qt támogatott FFmpeg-
 buildjével kell összevetni, majd dönteni kell a Qt/FFmpeg frissítésről.
 Frissítés esetén új bináris-, forrás-, hash- és licencellenőrzés szükséges.

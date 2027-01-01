@@ -85,7 +85,7 @@ def build_mac(stage, destination, numeric_version):
                 raise ValueError(f'PKG payload mismatch: {source}')
 
 
-def build_windows(stage, destination, numeric_version, version, compiler):
+def build_windows(stage, destination, numeric_version, version, compiler, compiler_version):
     if compiler is None:
         compiler = shutil.which('ISCC.exe')
         if not compiler:
@@ -96,10 +96,14 @@ def build_windows(stage, destination, numeric_version, version, compiler):
                     break
     if not compiler:
         raise FileNotFoundError('Inno Setup 6 compiler (ISCC.exe) not found')
+    match = re.fullmatch(r'19\.(\d+)\.\d+(?:\.\d+)?', compiler_version)
+    if not match:
+        raise ValueError(f'Unsupported MSVC toolset: {compiler_version}')
+    minor = int(match.group(1))
     definition = Path(__file__).resolve().parent.parent / 'packaging/windows/StringScaleTuner.iss'
     subprocess.run([str(compiler), f'/DStageDir={stage}', f'/DOutputDir={destination.parent}',
                     f'/DAppVersion={version}', f'/DNumericVersion={numeric_version}',
-                    f'/DSetupName={destination.stem}', str(definition)], check=True)
+                    f'/DVCMinor={minor}', f'/DSetupName={destination.stem}', str(definition)], check=True)
     if not destination.is_file():
         raise FileNotFoundError(destination)
 
@@ -147,7 +151,7 @@ def main():
         if args.platform == 'macos-arm64':
             build_mac(user_stage, destination, numeric_version)
         else:
-            build_windows(user_stage, destination, numeric_version, info['version'], args.iscc)
+            build_windows(user_stage, destination, numeric_version, info['version'], args.iscc, expected['compiler_version'])
     audit = output / 'audit'
     audit.mkdir(exist_ok=True)
     payload_manifest = audit / (destination.name + '.payload.json')

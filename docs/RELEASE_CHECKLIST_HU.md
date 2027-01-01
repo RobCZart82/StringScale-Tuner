@@ -6,6 +6,8 @@ Következő cél **1.0.0 stabil**. A következő kiadáshoz az
 [1.0.0 elfogadási lista](RELEASE_1_0_AUDIT_HU.md) tartozik.
 Az alábbi alpha-lista a korábbi kiadási folyamatot írja le.
 
+Ellenőrizd a Windows-telepítést a Microsoft x64 futtatókörnyezettel és nélküle. Mindkét platformon teszteld a natív hangbemenetet. A forráscsomag a négy Qt-archívumot tartalmazza.
+
 ## A stabil 1.0.0 közzététele
 
 1. Ellenőrizd az üres `STRINGS_PRERELEASE` alapértéket és a `preview: false` jelölést.

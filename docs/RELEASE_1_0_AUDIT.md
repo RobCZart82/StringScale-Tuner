@@ -1,5 +1,7 @@
 # Stable 1.0.0 readiness review
 
+After build 169, packaging excludes FFmpeg and the Microsoft runtime. Test native audio and the separate Windows prerequisite before release.
+
 ## Stable metadata and detector checks at d003514
 
 The clean macOS build used Qt 6.11.2 and passed six CTest checks and 14 Python tests. Three headless checks also passed under AddressSanitizer and UndefinedBehaviorSanitizer. CI uses Qt 6.8.3 for packaging.
@@ -43,7 +45,7 @@ version to 1.0.0 when the candidate is ready and the checks below have passed.
 
 ## Dependency maintenance finding
 
-The shipped FFmpeg baseline is 7.1. Review the intervening security fixes against the exact shipped
+Historical finding through build 169. The FFmpeg baseline was 7.1. Review the intervening security fixes against the exact shipped
 configuration and Qt's supported FFmpeg build before 1.0.0; decide whether to
 update the Qt/FFmpeg runtime. If updated, regenerate and verify matching
 binaries, source bundle, hashes and notices. This is a maintenance review, not

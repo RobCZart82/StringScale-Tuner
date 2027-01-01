@@ -136,7 +136,7 @@ if(STRINGS_BUILD_GUI)
             # The tuner draws with Qt Widgets and does not use video or OpenGL.
             # Keep the optional Mesa and Direct3D compiler redistributables out.
             set(strings_deploy_options DEPLOY_TOOL_OPTIONS
-                --no-opengl-sw --no-system-d3d-compiler)
+                --no-opengl-sw --no-system-d3d-compiler --no-compiler-runtime)
         endif()
         qt_generate_deploy_app_script(
             TARGET StringScaleTuner

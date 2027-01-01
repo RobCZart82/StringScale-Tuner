@@ -8,10 +8,12 @@
 
 **Önálló, eredeti, nyílt forráskódú gitár- és basszushangoló.**
 
-Állapot: **nyilvános alpha próbaverzió**. A Windows x64 EXE és a macOS
-Apple Silicon PKG a [v0.2.0-alpha.1 kiadásból](https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1)
-tölthető le. A kiadás a függőségek licencértesítéseit és a Qt/FFmpeg
-forráscsomagot is tartalmazza.
+A [nyilvános alpha kiadásban](https://github.com/RobCZart82/StringScale-Tuner/releases/tag/v0.2.0-alpha.1) a macOS Apple Silicon telepítő és a forráscsomag elérhető. A régi Windows-telepítőt visszavontuk.
+
+Az új Windows x64 telepítőhöz és a fejlesztői ZIP-hez szükséges a
+[Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+Ha a telepítő hiányzó vagy régi verziót jelez, telepítsd a Microsoft csomagját,
+majd indítsd újra a hangoló telepítőjét. A macOS-változathoz ez nem szükséges.
 
 Robert a publikált telepítőt és az alkalmazást Windows 10-es Intel gépen,
 valamint macOS Tahoe alatt M1-en is sikeresen kipróbálta. Telepítéskor az

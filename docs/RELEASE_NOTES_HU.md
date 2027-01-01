@@ -2,6 +2,11 @@
 
 [English](RELEASE_NOTES.md)
 
+Az új Windows x64 telepítőhöz és a fejlesztői ZIP-hez szükséges a
+[Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe).
+Ha a telepítő hiányzó vagy régi verziót jelez, telepítsd a Microsoft csomagját,
+majd indítsd újra a hangoló telepítőjét. A macOS-változathoz ez nem szükséges.
+
 Önálló gitár- és basszushangoló. Windows x64-en az EXE, Apple Silicon
 alapú Macen a PKG telepítőt válaszd. A telepítők kiadói aláírás nélkül
 készülnek, a macOS-csomag nincs notarizálva. Indításkor engedélyezd
